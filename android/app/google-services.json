@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "947823079110",
+    "project_id": "serenova-ai-c8db9",
+    "storage_bucket": "serenova-ai-c8db9.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:947823079110:android:c973ef60ca50ec6d5231c7",
+        "android_client_info": {
+          "package_name": "com.serenova.ai"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "947823079110-7ah0p86ru0lm1q57orssj4pb3qc2t7d1.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDDIcTi9Q-GYa2Vdhq0k1oaoIJ7T2mDNO0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "947823079110-7ah0p86ru0lm1q57orssj4pb3qc2t7d1.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
