@@ -180,14 +180,14 @@ class _BreathingScreenState extends State<BreathingScreen> with SingleTickerProv
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              Color(0xFFE0F2F1),
-              Color(0xFFB2DFDB),
-              Color(0xFF80CBC4),
+              Theme.of(context).primaryColor.withValues(alpha: 0.1),
+              Theme.of(context).primaryColor.withValues(alpha: 0.05),
+              Theme.of(context).scaffoldBackgroundColor,
             ],
           ),
         ),
@@ -218,10 +218,10 @@ class _BreathingScreenState extends State<BreathingScreen> with SingleTickerProv
             child: Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: Colors.white.withOpacity(0.5),
+                color: Theme.of(context).primaryColor.withValues(alpha: 0.1),
                 shape: BoxShape.circle,
               ),
-              child: const Icon(Icons.arrow_back_ios_new_rounded, color: Color(0xFF004D40), size: 20),
+              child: Icon(Icons.arrow_back_ios_new_rounded, color: Theme.of(context).iconTheme.color, size: 20),
             ),
           ),
           Text(
@@ -229,7 +229,7 @@ class _BreathingScreenState extends State<BreathingScreen> with SingleTickerProv
             style: GoogleFonts.outfit(
               fontSize: 24,
               fontWeight: FontWeight.bold,
-              color: const Color(0xFF004D40),
+              color: Theme.of(context).textTheme.titleLarge?.color,
             ),
           ),
           const SizedBox(width: 48), // Balancing
@@ -252,7 +252,7 @@ class _BreathingScreenState extends State<BreathingScreen> with SingleTickerProv
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: Colors.white.withOpacity(0.3),
+                  color: Theme.of(context).dividerColor.withValues(alpha: 0.2),
                   width: 2,
                 ),
               ),
@@ -263,7 +263,7 @@ class _BreathingScreenState extends State<BreathingScreen> with SingleTickerProv
               height: 280 * _sizeAnimation.value,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: Colors.white.withOpacity(0.1),
+                color: Theme.of(context).dividerColor.withValues(alpha: 0.1),
               ),
             ),
             // Main breathing circle
@@ -272,15 +272,15 @@ class _BreathingScreenState extends State<BreathingScreen> with SingleTickerProv
               height: 240 * _sizeAnimation.value,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                gradient: const RadialGradient(
+                gradient: RadialGradient(
                   colors: [
-                    Colors.white,
-                    Color(0xFFB2DFDB),
+                    Theme.of(context).primaryColor.withValues(alpha: 0.1),
+                    Theme.of(context).primaryColor.withValues(alpha: 0.3),
                   ],
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.white.withOpacity(0.5),
+                    color: Theme.of(context).primaryColor.withValues(alpha: 0.1),
                     blurRadius: 40,
                     spreadRadius: 10,
                   ),
@@ -292,20 +292,20 @@ class _BreathingScreenState extends State<BreathingScreen> with SingleTickerProv
                   children: [
                     Text(
                       _status,
-                      style: GoogleFonts.outfit(
-                        fontSize: 28,
-                        fontWeight: FontWeight.bold,
-                        color: const Color(0xFF004D40),
-                      ),
+                        style: GoogleFonts.outfit(
+                          fontSize: 28,
+                          fontWeight: FontWeight.bold,
+                          color: Theme.of(context).textTheme.headlineMedium?.color,
+                        ),
                     ),
                     const SizedBox(height: 8),
                     Text(
                       "$_counter",
-                      style: GoogleFonts.outfit(
-                        fontSize: 48,
-                        fontWeight: FontWeight.w300,
-                        color: const Color(0xFF004D40),
-                      ),
+                        style: GoogleFonts.outfit(
+                          fontSize: 48,
+                          fontWeight: FontWeight.w300,
+                          color: Theme.of(context).textTheme.headlineLarge?.color,
+                        ),
                     ),
                   ],
                 ),
@@ -349,13 +349,13 @@ class _BreathingScreenState extends State<BreathingScreen> with SingleTickerProv
         margin: const EdgeInsets.symmetric(horizontal: 4),
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
         decoration: BoxDecoration(
-          color: isSelected ? const Color(0xFF004D40) : Colors.transparent,
+          color: isSelected ? Theme.of(context).primaryColor : Colors.transparent,
           borderRadius: BorderRadius.circular(16),
         ),
         child: Text(
           label,
           style: GoogleFonts.outfit(
-            color: isSelected ? Colors.white : const Color(0xFF004D40).withOpacity(0.5),
+            color: isSelected ? Colors.white : Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.5),
             fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
           ),
         ),

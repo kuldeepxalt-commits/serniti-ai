@@ -15,4 +15,5 @@ class AuthUseCases {
   Future<bool> sendOTP(String email) => repository.sendOTP(email);
   Future<bool> verifyOTP(String otp) => repository.verifyOTP(otp);
   Stream<UserEntity?> get authStateChanges => repository.authStateChanges;
+  Future<String?> getIdToken() => repository.getIdToken();
 }

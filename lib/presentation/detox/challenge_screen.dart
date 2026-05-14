@@ -63,7 +63,7 @@ class DetoxChallengeScreen extends StatelessWidget {
             children: [
               Container(
                 padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(color: AppColors.detoxPrimary.withOpacity(0.1), borderRadius: BorderRadius.circular(12)),
+                decoration: BoxDecoration(color: AppColors.detoxPrimary.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(12)),
                 child: Icon(icon, color: AppColors.detoxPrimary),
               ),
               const SizedBox(width: 16),
@@ -92,7 +92,7 @@ class DetoxChallengeScreen extends StatelessWidget {
             child: LinearProgressIndicator(
               value: percent,
               minHeight: 10,
-              backgroundColor: AppColors.detoxPrimary.withOpacity(0.05),
+              backgroundColor: AppColors.detoxPrimary.withValues(alpha: 0.05),
               valueColor: AlwaysStoppedAnimation<Color>(percent >= 1.0 ? AppColors.detoxAccent : AppColors.detoxPrimary),
             ),
           ),
@@ -128,7 +128,7 @@ class DetoxChallengeScreen extends StatelessWidget {
           height: 64,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            color: unlocked ? AppColors.detoxAccent.withOpacity(0.1) : Colors.grey.withOpacity(0.1),
+            color: unlocked ? AppColors.detoxAccent.withValues(alpha: 0.1) : Colors.grey.withValues(alpha: 0.1),
           ),
           child: Icon(icon, color: unlocked ? AppColors.detoxAccent : Colors.grey, size: 32),
         ),

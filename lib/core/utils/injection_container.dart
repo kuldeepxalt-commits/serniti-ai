@@ -1,7 +1,10 @@
+import 'dart:io';
+import 'package:flutter/foundation.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:get_it/get_it.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 
 import '../../core/services/audio_voiceover_service.dart';
 import '../../core/services/notification_service.dart';
@@ -49,7 +52,15 @@ Future<void> init() async {
   sl.registerLazySingleton<CourseRepository>(() => CourseRepositoryImpl(remoteDataSource: sl()));
   sl.registerLazySingleton<ProgressRepository>(() => ProgressRepositoryImpl(remoteDataSource: sl()));
   sl.registerLazySingleton<ZenFlowRepository>(() => ZenFlowRepositoryImpl());
-  sl.registerLazySingleton<AICoachRepository>(() => AICoachRepositoryImpl(baseUrl: 'http://localhost:8000'));
+  
+  sl.registerLazySingleton<AICoachRepository>(() {
+    String backendUrl = dotenv.env['BACKEND_BASE_URL'] ?? 'http://localhost:8000';
+    if (Platform.isAndroid && (backendUrl.contains('localhost') || backendUrl.contains('0.0.0.0'))) {
+      backendUrl = backendUrl.replaceFirst('localhost', '10.0.2.2').replaceFirst('0.0.0.0', '10.0.2.2');
+    }
+    debugPrint('InjectionContainer: Final Backend URL: $backendUrl');
+    return AICoachRepositoryImpl(baseUrl: backendUrl);
+  });
 
   // Use Cases
   sl.registerLazySingleton(() => AuthUseCases(sl()));

@@ -37,7 +37,7 @@ class DailyRoutineWidget extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
-              color: color.withOpacity(0.1),
+              color: color.withValues(alpha: 0.1),
               shape: BoxShape.circle,
             ),
             child: Icon(icon, color: color, size: 24),
@@ -55,7 +55,7 @@ class DailyRoutineWidget extends StatelessWidget {
           Text(
             task, 
             style: GoogleFonts.outfit(
-              color: Theme.of(context).textTheme.bodySmall?.color?.withOpacity(0.7), 
+              color: Theme.of(context).textTheme.bodySmall?.color?.withValues(alpha: 0.7), 
               fontSize: 13,
               fontWeight: FontWeight.w400,
             )

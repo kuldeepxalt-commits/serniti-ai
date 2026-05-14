@@ -66,6 +66,9 @@ dependencies:
   flutter_dotenv: ^6.0.0
   google_generative_ai: ^0.4.7
   email_otp: ^2.1.0
+  share_plus: ^12.0.1
+  url_launcher: ^6.3.2
+  workmanager: ^0.9.0+3
 
 dev_dependencies:
   flutter_test:
@@ -94,6 +97,7 @@ flutter:
     - .env
     - assets/
     - assets/onboarding/
+    - assets/personas/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images

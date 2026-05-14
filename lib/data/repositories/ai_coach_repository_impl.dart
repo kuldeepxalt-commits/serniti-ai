@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 import '../../data/models/ai_coach_model.dart';
 import '../../domain/repositories/ai_coach_repository.dart';
@@ -13,18 +14,46 @@ class AICoachRepositoryImpl implements AICoachRepository {
     http.Client? client,
   }) : client = client ?? http.Client();
 
+  Map<String, String> _getHeaders() {
+    return {'Content-Type': 'application/json'};
+  }
+
+  @override
+  Future<Map<String, dynamic>> checkHealth() async {
+    try {
+      final response = await client.get(
+        Uri.parse('$baseUrl/health'),
+      ).timeout(const Duration(seconds: 5));
+      if (response.statusCode == 200) {
+        return jsonDecode(response.body);
+      }
+      return {'status': 'unhealthy'};
+    } catch (_) {
+      return {'status': 'offline'};
+    }
+  }
+
   @override
   Future<Map<String, dynamic>> chat({
     required String message,
     String? conversationId,
+    String? language,
+    String? systemPrompt,
+    Map<String, dynamic>? wellbeing,
   }) async {
+    debugPrint('AICoachRepository: POST to $baseUrl/chat');
+    final body = {
+      'message': message,
+      'conversation_id': conversationId,
+      'language': language,
+      'system_prompt': systemPrompt,
+      'wellbeing': wellbeing,
+    }..removeWhere((key, value) => value == null);
+
     final response = await client.post(
       Uri.parse('$baseUrl/chat'),
-      headers: {'Content-Type': 'application/json'},
-      body: jsonEncode({
-        'message': message,
-        'conversation_id': conversationId,
-      }),
+      headers: _getHeaders(),
+      body: jsonEncode(body),
     );
 
     if (response.statusCode == 200) {
@@ -39,12 +68,27 @@ class AICoachRepositoryImpl implements AICoachRepository {
     required File audioFile,
     required String voice,
     String? conversationId,
+    String? language,
+    String? systemPrompt,
+    Map<String, dynamic>? wellbeing,
   }) async {
+    debugPrint('AICoachRepository: POST to $baseUrl/voice-chat');
     final request = http.MultipartRequest('POST', Uri.parse('$baseUrl/voice-chat'));
+
     request.fields['voice'] = voice;
     if (conversationId != null) {
       request.fields['conversation_id'] = conversationId;
     }
+    if (language != null) {
+      request.fields['language'] = language;
+    }
+    if (systemPrompt != null) {
+      request.fields['system_prompt'] = systemPrompt;
+    }
+    if (wellbeing != null) {
+      request.fields['wellbeing_json'] = jsonEncode(wellbeing);
+    }
+
     request.files.add(
       await http.MultipartFile.fromPath('audio', audioFile.path),
     );
@@ -53,7 +97,6 @@ class AICoachRepositoryImpl implements AICoachRepository {
     final response = await http.Response.fromStream(streamedResponse);
 
     if (response.statusCode == 200) {
-      // In voice-chat, the MP3 is returned in the body, and data in headers
       return {
         'audio_bytes': response.bodyBytes,
         'transcribed_text': response.headers['x-transcribed-text'],
@@ -73,7 +116,7 @@ class AICoachRepositoryImpl implements AICoachRepository {
   }) async {
     final response = await client.post(
       Uri.parse('$baseUrl/meditation'),
-      headers: {'Content-Type': 'application/json'},
+      headers: _getHeaders(),
       body: jsonEncode({
         'duration': duration,
         'focus': focus,
@@ -93,17 +136,29 @@ class AICoachRepositoryImpl implements AICoachRepository {
     final response = await client.get(Uri.parse('$baseUrl/voices'));
     if (response.statusCode == 200) {
       final data = jsonDecode(response.body);
-      return List<String>.from(data['voices'] ?? []);
+      final List<dynamic> voices = data['voices'] ?? [];
+      return voices.map((v) => v['preset_id'].toString()).toList();
     } else {
       throw Exception('Failed to fetch voices');
     }
   }
 
   @override
-  Future<List<ChatHistoryItem>> getConversations(String userId) async {
-    final response = await client.get(Uri.parse('$baseUrl/conversations?user_id=$userId'));
+  Future<List<ChatHistoryItem>> getConversations() async {
+    final response = await client.get(
+      Uri.parse('$baseUrl/conversations'),
+      headers: _getHeaders(),
+    );
     if (response.statusCode == 200) {
-      final List<dynamic> data = jsonDecode(response.body);
+      final decoded = jsonDecode(response.body);
+      List<dynamic> data;
+      if (decoded is Map && decoded.containsKey('conversations')) {
+        data = decoded['conversations'];
+      } else if (decoded is List) {
+        data = decoded;
+      } else {
+        data = [];
+      }
       return data.map((item) => ChatHistoryItem.fromMap(item)).toList();
     } else {
       throw Exception('Failed to fetch conversations');
@@ -111,10 +166,32 @@ class AICoachRepositoryImpl implements AICoachRepository {
   }
 
   @override
+  Future<List<ChatMessage>> getConversationMessages(String conversationId) async {
+    final response = await client.get(
+      Uri.parse('$baseUrl/conversations/$conversationId/messages'),
+      headers: _getHeaders(),
+    );
+    if (response.statusCode == 200) {
+      final decoded = jsonDecode(response.body);
+      List<dynamic> data;
+      if (decoded is Map && decoded.containsKey('messages')) {
+        data = decoded['messages'];
+      } else if (decoded is List) {
+        data = decoded;
+      } else {
+        data = [];
+      }
+      return data.map((item) => ChatMessage.fromMap(item)).toList();
+    } else {
+      throw Exception('Failed to fetch conversation messages');
+    }
+  }
+
+  @override
   Future<List<int>> getMeditationAudio(String text, String voice) async {
     final response = await client.post(
       Uri.parse('$baseUrl/meditation/audio'),
-      headers: {'Content-Type': 'application/json'},
+      headers: _getHeaders(),
       body: jsonEncode({
         'text': text,
         'voice': voice,

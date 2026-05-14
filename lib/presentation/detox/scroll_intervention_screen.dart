@@ -24,7 +24,7 @@ class ScrollInterventionScreen extends StatelessWidget {
         final recommendation = SmartDetoxEngine.getRecommendedActivity(state);
         
         return Scaffold(
-          backgroundColor: Colors.black.withOpacity(0.85),
+          backgroundColor: Colors.black.withValues(alpha: 0.85),
           body: Center(
             child: Padding(
               padding: const EdgeInsets.all(32.0),
@@ -37,7 +37,7 @@ class ScrollInterventionScreen extends StatelessWidget {
                         Container(
                           padding: const EdgeInsets.all(20),
                           decoration: BoxDecoration(
-                            color: _getStatusColor(state).withOpacity(0.1),
+                            color: _getStatusColor(state).withValues(alpha: 0.1),
                             shape: BoxShape.circle,
                           ),
                           child: Icon(_getStatusIcon(state), color: _getStatusColor(state), size: 40),

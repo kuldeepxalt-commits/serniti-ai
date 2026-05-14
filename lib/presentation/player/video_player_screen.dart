@@ -36,13 +36,13 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
       looping: false,
       aspectRatio: _videoPlayerController.value.aspectRatio,
       materialProgressColors: ChewieProgressColors(
-        playedColor: AppColors.primary,
-        handleColor: AppColors.primary,
-        backgroundColor: Colors.grey,
-        bufferedColor: Colors.white.withOpacity(0.5),
+        playedColor: Theme.of(context).primaryColor,
+        handleColor: Theme.of(context).primaryColor,
+        backgroundColor: Theme.of(context).dividerColor.withValues(alpha: 0.2),
+        bufferedColor: Theme.of(context).primaryColor.withValues(alpha: 0.3),
       ),
       placeholder: Container(
-        color: Colors.black,
+        color: Theme.of(context).scaffoldBackgroundColor,
         child: const Center(child: CircularProgressIndicator()),
       ),
     );
@@ -60,17 +60,17 @@ class _VideoPlayerScreenState extends State<VideoPlayerScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: Colors.black,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.close, color: Colors.white),
+          icon: Icon(Icons.close, color: Theme.of(context).iconTheme.color),
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
           widget.meditation.title,
-          style: const TextStyle(color: Colors.white, fontSize: 18),
+          style: TextStyle(color: Theme.of(context).textTheme.titleLarge?.color, fontSize: 18),
         ),
       ),
       body: Center(

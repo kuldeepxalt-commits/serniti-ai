@@ -1,4 +1,3 @@
-import 'dart:convert';
 
 class ChatMessage {
   final String text;
@@ -23,7 +22,7 @@ class ChatMessage {
     return ChatMessage(
       text: map['text'] ?? '',
       isUser: map['isUser'] ?? false,
-      timestamp: DateTime.parse(map['timestamp']),
+      timestamp: DateTime.tryParse(map['timestamp'] ?? '') ?? DateTime.now(),
     );
   }
 }
@@ -88,4 +87,26 @@ class VoicePreset {
     String label = id.split('_').map((e) => e[0].toUpperCase() + e.substring(1)).join(' ');
     return VoicePreset(id: id, label: label);
   }
+}
+
+enum SessionType { chat, voice }
+
+class CoachingSession {
+  final String id;
+  final String personaId;
+  final String personaName;
+  final String lastMessage;
+  final DateTime timestamp;
+  final SessionType type;
+  final int durationMinutes;
+
+  CoachingSession({
+    required this.id,
+    required this.personaId,
+    required this.personaName,
+    required this.lastMessage,
+    required this.timestamp,
+    required this.type,
+    this.durationMinutes = 0,
+  });
 }

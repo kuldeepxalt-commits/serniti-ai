@@ -33,7 +33,7 @@ class DetoxCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(borderRadius),
         boxShadow: [
           BoxShadow(
-            color: (gradientColors?.first ?? Colors.black).withOpacity(0.1),
+            color: (gradientColors?.first ?? Colors.black).withValues(alpha: Theme.of(context).brightness == Brightness.light ? 0.05 : 0.2),
             blurRadius: 20,
             offset: const Offset(0, 10),
           ),
@@ -73,7 +73,7 @@ class DetoxProgressBar extends StatelessWidget {
               height: 12,
               width: double.infinity,
               decoration: BoxDecoration(
-                color: Colors.grey.withOpacity(0.1),
+                color: Theme.of(context).dividerColor.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(6),
               ),
             ),
@@ -86,7 +86,7 @@ class DetoxProgressBar extends StatelessWidget {
                   borderRadius: BorderRadius.circular(6),
                   boxShadow: [
                     BoxShadow(
-                      color: statusColor.withOpacity(0.3),
+                      color: statusColor.withValues(alpha: 0.3),
                       blurRadius: 8,
                     ),
                   ],
@@ -109,7 +109,7 @@ class DetoxProgressBar extends StatelessWidget {
             Text(
               "$limitMinutes minutes",
               style: GoogleFonts.outfit(
-                color: AppColors.textMain,
+                color: Theme.of(context).textTheme.bodyLarge?.color,
                 fontSize: 14,
                 fontWeight: FontWeight.bold,
               ),
@@ -142,9 +142,9 @@ class DetoxSlider extends StatelessWidget {
         SliderTheme(
           data: SliderTheme.of(context).copyWith(
             activeTrackColor: AppColors.detoxPrimary,
-            inactiveTrackColor: AppColors.detoxPrimary.withOpacity(0.1),
-            thumbColor: Colors.white,
-            overlayColor: AppColors.detoxPrimary.withOpacity(0.2),
+            inactiveTrackColor: AppColors.detoxPrimary.withValues(alpha: 0.1),
+            thumbColor: Theme.of(context).colorScheme.surface,
+            overlayColor: AppColors.detoxPrimary.withValues(alpha: 0.2),
             trackHeight: 8,
             thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 14),
           ),
@@ -205,7 +205,7 @@ class MentalEnergyGauge extends StatelessWidget {
         Container(
           height: 16,
           decoration: BoxDecoration(
-            color: Colors.grey.withOpacity(0.1),
+            color: Theme.of(context).dividerColor.withValues(alpha: 0.1),
             borderRadius: BorderRadius.circular(8),
           ),
           child: LayoutBuilder(

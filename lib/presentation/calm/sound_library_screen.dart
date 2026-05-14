@@ -81,14 +81,13 @@ class _SoundLibraryScreenState extends State<SoundLibraryScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Container(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           gradient: LinearGradient(
             begin: Alignment.topRight,
             end: Alignment.bottomLeft,
             colors: [
-              Color(0xFF0F172A),
-              Color(0xFF1E293B),
-              Color(0xFF0F172A),
+              Theme.of(context).primaryColor.withValues(alpha: 0.1),
+              Theme.of(context).scaffoldBackgroundColor,
             ],
           ),
         ),
@@ -105,10 +104,10 @@ class _SoundLibraryScreenState extends State<SoundLibraryScreen> {
                       child: Container(
                         padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
-                          color: Colors.white.withOpacity(0.05),
+                          color: Colors.white.withValues(alpha: 0.05),
                           shape: BoxShape.circle,
                         ),
-                        child: const Icon(Icons.arrow_back_ios_new_rounded, color: Colors.white, size: 20),
+                        child: Icon(Icons.arrow_back_ios_new_rounded, color: Theme.of(context).iconTheme.color, size: 20),
                       ),
                     ),
                     const SizedBox(width: 20),
@@ -117,7 +116,7 @@ class _SoundLibraryScreenState extends State<SoundLibraryScreen> {
                       style: GoogleFonts.outfit(
                         fontSize: 28,
                         fontWeight: FontWeight.bold,
-                        color: Colors.white,
+                        color: Theme.of(context).textTheme.titleLarge?.color,
                       ),
                     ),
                   ],
@@ -155,12 +154,12 @@ class _SoundLibraryScreenState extends State<SoundLibraryScreen> {
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: isActive ? AppColors.primary.withOpacity(0.2) : Colors.white.withOpacity(0.05),
+                  color: isActive ? AppColors.primary.withValues(alpha: 0.2) : Colors.white.withValues(alpha: 0.05),
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
                   _icons[name],
-                  color: isActive ? AppColors.primary : Colors.white38,
+                  color: isActive ? AppColors.primary : Theme.of(context).iconTheme.color?.withValues(alpha: 0.3),
                   size: 24,
                 ),
               ),
@@ -172,7 +171,7 @@ class _SoundLibraryScreenState extends State<SoundLibraryScreen> {
                     Text(
                       name,
                       style: GoogleFonts.outfit(
-                        color: Colors.white,
+                        color: Theme.of(context).textTheme.titleMedium?.color,
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
                       ),
@@ -191,7 +190,7 @@ class _SoundLibraryScreenState extends State<SoundLibraryScreen> {
               Text(
                 "${(volume * 100).toInt()}%",
                 style: GoogleFonts.outfit(
-                  color: Colors.white.withOpacity(0.5),
+                  color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.5),
                   fontSize: 14,
                   fontWeight: FontWeight.bold,
                 ),
@@ -204,10 +203,10 @@ class _SoundLibraryScreenState extends State<SoundLibraryScreen> {
               trackHeight: 4,
               thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 10),
               overlayShape: const RoundSliderOverlayShape(overlayRadius: 20),
-              activeTrackColor: AppColors.primary,
-              inactiveTrackColor: Colors.white10,
-              thumbColor: Colors.white,
-              overlayColor: AppColors.primary.withOpacity(0.2),
+              activeTrackColor: Theme.of(context).primaryColor,
+              inactiveTrackColor: Theme.of(context).primaryColor.withValues(alpha: 0.1),
+              thumbColor: Theme.of(context).primaryColor,
+              overlayColor: Theme.of(context).primaryColor.withValues(alpha: 0.2),
             ),
             child: Slider(
               value: volume,
@@ -225,8 +224,9 @@ class _SoundLibraryScreenState extends State<SoundLibraryScreen> {
     return Container(
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: Colors.black.withOpacity(0.2),
+        color: Theme.of(context).primaryColor.withValues(alpha: 0.05),
         borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
+        border: Border.all(color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
       ),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -235,13 +235,13 @@ class _SoundLibraryScreenState extends State<SoundLibraryScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisSize: MainAxisSize.min,
             children: [
-              const Text(
+              Text(
                 "Personalized Mix",
-                style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+                style: TextStyle(color: Theme.of(context).textTheme.titleSmall?.color, fontWeight: FontWeight.bold),
               ),
               Text(
                 hasAnySound ? "Create your perfect atmosphere" : "Mix sounds to begin",
-                style: TextStyle(color: Colors.white.withOpacity(0.5), fontSize: 12),
+                style: TextStyle(color: Theme.of(context).textTheme.bodySmall?.color?.withValues(alpha: 0.6), fontSize: 12),
               ),
             ],
           ),
@@ -252,8 +252,9 @@ class _SoundLibraryScreenState extends State<SoundLibraryScreen> {
               }
             } : null,
             style: ElevatedButton.styleFrom(
-              backgroundColor: Colors.white10,
-              foregroundColor: Colors.white,
+              backgroundColor: Theme.of(context).primaryColor.withValues(alpha: 0.1),
+              foregroundColor: Theme.of(context).primaryColor,
+              elevation: 0,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
               padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
             ),

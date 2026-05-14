@@ -60,8 +60,19 @@ class _VideoOverlayState extends State<VideoOverlay> {
     });
   }
 
+  String _formatTitle(String title) {
+    if (title.isEmpty || title.length > 50) {
+      return "Nature Escape"; // Fallback for long technical IDs or empty strings
+    }
+    // Simple capitalization
+    return title.split(' ').map((word) => word.isNotEmpty ? "${word[0].toUpperCase()}${word.substring(1)}" : "").join(' ');
+  }
+
   @override
   Widget build(BuildContext context) {
+    final bottomPadding = MediaQuery.of(context).padding.bottom;
+    final screenWidth = MediaQuery.of(context).size.width;
+
     return Stack(
       children: [
         // Subtle Overlays for readability
@@ -71,7 +82,7 @@ class _VideoOverlayState extends State<VideoOverlay> {
               gradient: LinearGradient(
                 begin: Alignment.bottomCenter,
                 end: Alignment.center,
-                colors: [Colors.black.withOpacity(0.6), Colors.transparent],
+                colors: [Colors.black.withValues(alpha: 0.6), Colors.transparent],
               ),
             ),
           ),
@@ -79,70 +90,80 @@ class _VideoOverlayState extends State<VideoOverlay> {
         
         // Video info (Title & Category)
         Positioned(
-          bottom: 40,
+          bottom: 40 + bottomPadding,
           left: 20,
           right: 90,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                widget.video.title,
-                style: GoogleFonts.outfit(
-                  color: Colors.white,
-                  fontSize: 22,
-                  fontWeight: FontWeight.bold,
-                  letterSpacing: -0.5,
+          child: SafeArea(
+            top: false,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  _formatTitle(widget.video.title),
+                  style: GoogleFonts.outfit(
+                    color: Colors.white,
+                    fontSize: screenWidth < 360 ? 18 : 22,
+                    fontWeight: FontWeight.bold,
+                    letterSpacing: -0.5,
+                  ),
                 ),
-              ),
-              const SizedBox(height: 12),
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
-                decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.15),
-                  borderRadius: BorderRadius.circular(20),
-                  border: Border.all(color: Colors.white.withOpacity(0.1)),
+                const SizedBox(height: 12),
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 6),
+                  decoration: BoxDecoration(
+                    color: Colors.white.withValues(alpha: 0.15),
+                    borderRadius: BorderRadius.circular(20),
+                    border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
+                  ),
+                  child: Text(
+                    "#${widget.video.category.toLowerCase()}",
+                    style: GoogleFonts.outfit(
+                      color: Colors.white,
+                      fontSize: screenWidth < 360 ? 11 : 13,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
                 ),
-                child: Text(
-                  "#${widget.video.category.toLowerCase()}",
-                  style: GoogleFonts.outfit(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w500),
-                ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
 
         // Side action buttons
         Positioned(
           right: 20,
-          bottom: 40,
-          child: Column(
-            children: [
-              _ActionButton(
-                icon: _isLiked ? Icons.favorite_rounded : Icons.favorite_outline_rounded,
-                label: 'Like',
-                color: _isLiked ? Colors.redAccent : Colors.white,
-                onTap: _handleLike,
-              ),
-              const SizedBox(height: 24),
-              _ActionButton(
-                icon: _isSaved ? Icons.bookmark_rounded : Icons.bookmark_outline_rounded,
-                label: 'Save',
-                color: _isSaved ? Colors.amberAccent : Colors.white,
-                onTap: _handleSave,
-              ),
-              const SizedBox(height: 24),
-              _ActionButton(
-                icon: _isMuted ? Icons.volume_off_rounded : Icons.volume_up_rounded,
-                label: 'Sound',
-                onTap: _handleToggleSound,
-              ),
-              const SizedBox(height: 24),
-              _ActionButton(
-                icon: Icons.ios_share_rounded,
-                label: 'Share',
-                onTap: () {},
-              ),
-            ],
+          bottom: 40 + bottomPadding,
+          child: SafeArea(
+            top: false,
+            child: Column(
+              children: [
+                _ActionButton(
+                  icon: _isLiked ? Icons.favorite_rounded : Icons.favorite_outline_rounded,
+                  label: 'Like',
+                  color: _isLiked ? Colors.redAccent : Colors.white,
+                  onTap: _handleLike,
+                ),
+                SizedBox(height: screenWidth < 360 ? 16 : 24),
+                _ActionButton(
+                  icon: _isSaved ? Icons.bookmark_rounded : Icons.bookmark_outline_rounded,
+                  label: 'Save',
+                  color: _isSaved ? Colors.amberAccent : Colors.white,
+                  onTap: _handleSave,
+                ),
+                SizedBox(height: screenWidth < 360 ? 16 : 24),
+                _ActionButton(
+                  icon: _isMuted ? Icons.volume_off_rounded : Icons.volume_up_rounded,
+                  label: 'Sound',
+                  onTap: _handleToggleSound,
+                ),
+                SizedBox(height: screenWidth < 360 ? 16 : 24),
+                _ActionButton(
+                  icon: Icons.ios_share_rounded,
+                  label: 'Share',
+                  onTap: () {},
+                ),
+              ],
+            ),
           ),
         ),
       ],
@@ -172,7 +193,7 @@ class _ActionButton extends StatelessWidget {
           Container(
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
-              color: Colors.black.withOpacity(0.2),
+              color: Colors.black.withValues(alpha: 0.2),
               shape: BoxShape.circle,
             ),
             child: Icon(icon, color: color, size: 28),
@@ -180,7 +201,7 @@ class _ActionButton extends StatelessWidget {
           const SizedBox(height: 6),
           Text(
             label,
-            style: GoogleFonts.outfit(color: Colors.white.withOpacity(0.9), fontSize: 11, fontWeight: FontWeight.w500),
+            style: GoogleFonts.outfit(color: Colors.white.withValues(alpha: 0.9), fontSize: 11, fontWeight: FontWeight.w500),
           ),
         ],
       ),

@@ -153,7 +153,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                         borderRadius: BorderRadius.circular(32),
                         boxShadow: [
                           BoxShadow(
-                            color: AppColors.primary.withOpacity(0.3),
+                            color: AppColors.primary.withValues(alpha: 0.3),
                             blurRadius: 20,
                             offset: const Offset(0, 10),
                           ),
@@ -188,7 +188,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
                     child: Text(
                       _resendTimer == 0 ? "Resend" : "Resend in ${_resendTimer}s",
                       style: GoogleFonts.outfit(
-                        color: _resendTimer == 0 ? AppColors.primary : AppColors.textSecondary.withOpacity(0.5),
+                        color: _resendTimer == 0 ? AppColors.primary : AppColors.textSecondary.withValues(alpha: 0.5),
                         fontWeight: FontWeight.bold,
                       ),
                     ),
@@ -212,7 +212,7 @@ class _OtpVerificationScreenState extends State<OtpVerificationScreen> {
         border: Border.all(
           color: _controllers[index].text.isNotEmpty 
             ? AppColors.primary 
-            : Theme.of(context).dividerColor.withOpacity(0.1),
+            : Theme.of(context).dividerColor.withValues(alpha: 0.1),
           width: 2,
         ),
       ),

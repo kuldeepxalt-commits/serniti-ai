@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
 import '../../core/constants/app_colors.dart';
+import '../../core/theme/app_design_system.dart';
 import '../../domain/entities/meditation_entity.dart';
 import '../../domain/usecases/meditation_usecases.dart';
 import '../../core/utils/injection_container.dart' as di;
@@ -41,7 +42,7 @@ class _SleepScreenState extends State<SleepScreen> with SingleTickerProviderStat
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0B101B), // Deep night blue
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       body: Stack(
         children: [
           // Background Glows
@@ -53,7 +54,14 @@ class _SleepScreenState extends State<SleepScreen> with SingleTickerProviderStat
               height: 300,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: const Color(0xFF1E293B).withOpacity(0.3),
+                gradient: LinearGradient(
+                  begin: Alignment.topCenter,
+                  end: Alignment.bottomCenter,
+                  colors: [
+                    Theme.of(context).primaryColor.withValues(alpha: 0.05),
+                    Theme.of(context).scaffoldBackgroundColor,
+                  ],
+                ),
               ),
               child: BackdropFilter(
                 filter: ImageFilter.blur(sigmaX: 80, sigmaY: 80),
@@ -65,24 +73,71 @@ class _SleepScreenState extends State<SleepScreen> with SingleTickerProviderStat
           SafeArea(
             child: FadeTransition(
               opacity: _fadeAnimation,
-              child: SingleChildScrollView(
-                physics: const BouncingScrollPhysics(),
-                padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 16),
+              child: DefaultTabController(
+                length: 2,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    _buildHeader(),
-                    const SizedBox(height: 32),
-                    _buildQuickActions(context),
-                    const SizedBox(height: 48),
-                    _buildSectionHeader("Recommended for You"),
-                    const SizedBox(height: 20),
-                    _buildSleepSoundsList(),
-                    const SizedBox(height: 48),
-                    _buildSectionHeader("Sleep Meditations"),
-                    const SizedBox(height: 20),
-                    _buildMeditationsGrid(),
-                    const SizedBox(height: 100), // Space for mini player
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: AppDesignSystem.kSpace24, vertical: AppDesignSystem.kSpace16),
+                      child: _buildHeader(),
+                    ),
+                    const SizedBox(height: AppDesignSystem.kSpace16),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: AppDesignSystem.kSpace24),
+                      child: _buildQuickActions(context),
+                    ),
+                    const SizedBox(height: AppDesignSystem.kSpace32),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: AppDesignSystem.kSpace24),
+                      child: TabBar(
+                        dividerColor: Colors.transparent,
+                        indicatorSize: TabBarIndicatorSize.label,
+                        labelColor: Theme.of(context).primaryColor,
+                        unselectedLabelColor: AppColors.textSecondary,
+                        labelStyle: AppDesignSystem.bodyLarge(context).copyWith(fontWeight: FontWeight.bold),
+                        unselectedLabelStyle: AppDesignSystem.bodyLarge(context),
+                        indicator: UnderlineTabIndicator(
+                          borderSide: BorderSide(width: 3, color: Theme.of(context).primaryColor),
+                          borderRadius: BorderRadius.circular(3),
+                        ),
+                        tabs: const [
+                          Tab(text: "Meditations"),
+                          Tab(text: "Sounds"),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: AppDesignSystem.kSpace24),
+                    Expanded(
+                      child: TabBarView(
+                        children: [
+                          SingleChildScrollView(
+                            physics: const BouncingScrollPhysics(),
+                            padding: const EdgeInsets.symmetric(horizontal: AppDesignSystem.kSpace24),
+                            child: Column(
+                              children: [
+                                _buildSectionHeader("Sleep Series"),
+                                const SizedBox(height: AppDesignSystem.kSpace20),
+                                _buildMeditationsGrid(),
+                                const SizedBox(height: 100),
+                              ],
+                            ),
+                          ),
+                          SingleChildScrollView(
+                            physics: const BouncingScrollPhysics(),
+                            padding: const EdgeInsets.symmetric(horizontal: AppDesignSystem.kSpace24),
+                            child: Column(
+                              children: [
+                                _buildSectionHeader("Calming Sounds"),
+                                const SizedBox(height: AppDesignSystem.kSpace20),
+                                _buildSleepSoundsList(),
+                                const SizedBox(height: 100),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
                   ],
                 ),
               ),
@@ -107,21 +162,12 @@ class _SleepScreenState extends State<SleepScreen> with SingleTickerProviderStat
       children: [
         Text(
           "Restful Sleep",
-          style: GoogleFonts.outfit(
-            fontSize: 36,
-            fontWeight: FontWeight.bold,
-            color: Colors.white,
-            letterSpacing: -1,
-          ),
+          style: AppDesignSystem.h1(context),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: AppDesignSystem.kSpace8),
         Text(
           "Better sleep for a better tomorrow.",
-          style: GoogleFonts.outfit(
-            color: Colors.white.withOpacity(0.5), 
-            fontSize: 16,
-            fontWeight: FontWeight.w400,
-          ),
+          style: AppDesignSystem.bodyMedium(context).copyWith(color: AppColors.textSecondary),
         ),
       ],
     );
@@ -159,16 +205,16 @@ class _SleepScreenState extends State<SleepScreen> with SingleTickerProviderStat
       child: Container(
         padding: const EdgeInsets.symmetric(vertical: 24),
         decoration: BoxDecoration(
-          color: Colors.white.withOpacity(0.05),
+          color: Theme.of(context).cardColor,
           borderRadius: BorderRadius.circular(32),
-          border: Border.all(color: Colors.white.withOpacity(0.05)),
+          border: Border.all(color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
         ),
         child: Column(
           children: [
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: color.withOpacity(0.15),
+                color: color.withValues(alpha: 0.15),
                 shape: BoxShape.circle,
               ),
               child: Icon(icon, color: color, size: 28),
@@ -177,7 +223,7 @@ class _SleepScreenState extends State<SleepScreen> with SingleTickerProviderStat
             Text(
               title,
               style: GoogleFonts.outfit(
-                color: Colors.white,
+                color: Theme.of(context).textTheme.titleMedium?.color,
                 fontWeight: FontWeight.bold,
                 fontSize: 16,
               ),
@@ -189,13 +235,11 @@ class _SleepScreenState extends State<SleepScreen> with SingleTickerProviderStat
   }
 
   Widget _buildSectionHeader(String title) {
-    return Text(
-      title,
-      style: GoogleFonts.outfit(
-        fontSize: 22,
-        fontWeight: FontWeight.bold,
-        color: Colors.white,
-        letterSpacing: -0.5,
+    return Align(
+      alignment: Alignment.centerLeft,
+      child: Text(
+        title,
+        style: AppDesignSystem.h3(context),
       ),
     );
   }
@@ -205,23 +249,26 @@ class _SleepScreenState extends State<SleepScreen> with SingleTickerProviderStat
       future: _sleepMeditations,
       builder: (context, snapshot) {
         if (!snapshot.hasData) {
-          return const SizedBox(
+          return SizedBox(
             height: 200,
-            child: Center(child: CircularProgressIndicator(color: Colors.white24)),
+            child: Center(child: CircularProgressIndicator(color: Theme.of(context).primaryColor.withValues(alpha: 0.3))),
           );
         }
         
         final list = snapshot.data!;
         if (list.isEmpty) return const SizedBox.shrink();
 
-        return SizedBox(
-          height: 200,
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            physics: const BouncingScrollPhysics(),
-            itemCount: list.length,
-            separatorBuilder: (_, __) => const SizedBox(width: 16),
-            itemBuilder: (context, index) {
+        return GridView.builder(
+          shrinkWrap: true,
+          physics: const NeverScrollableScrollPhysics(),
+          itemCount: list.length,
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 2,
+            crossAxisSpacing: 16,
+            mainAxisSpacing: 16,
+            childAspectRatio: 0.85,
+          ),
+          itemBuilder: (context, index) {
               final med = list[index];
               return GestureDetector(
                 onTap: () {
@@ -229,37 +276,29 @@ class _SleepScreenState extends State<SleepScreen> with SingleTickerProviderStat
                   Navigator.push(context, MaterialPageRoute(builder: (_) => const PlayerScreen()));
                 },
                 child: Container(
-                  width: 160,
                   decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(32),
+                    borderRadius: BorderRadius.circular(AppDesignSystem.kRadiusSmall),
                     image: DecorationImage(
                       image: NetworkImage(med.thumbnailUrl),
                       fit: BoxFit.cover,
                       colorFilter: ColorFilter.mode(
-                        Colors.black.withOpacity(0.3),
+                        Colors.black.withValues(alpha: 0.3),
                         BlendMode.darken,
                       ),
                     ),
-                    boxShadow: [
-                      BoxShadow(
-                        color: Colors.black.withOpacity(0.2),
-                        blurRadius: 15,
-                        offset: const Offset(0, 8),
-                      ),
-                    ],
                   ),
+                  clipBehavior: Clip.antiAlias,
                   child: Padding(
-                    padding: const EdgeInsets.all(20.0),
+                    padding: const EdgeInsets.all(AppDesignSystem.kSpace16),
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.end,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
                           med.title,
-                          style: GoogleFonts.outfit(
+                          style: AppDesignSystem.bodyLarge(context).copyWith(
                             color: Colors.white,
                             fontWeight: FontWeight.bold,
-                            fontSize: 18,
                           ),
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
@@ -267,9 +306,8 @@ class _SleepScreenState extends State<SleepScreen> with SingleTickerProviderStat
                         const SizedBox(height: 4),
                         Text(
                           med.teacherName,
-                          style: GoogleFonts.outfit(
-                            color: Colors.white.withOpacity(0.7),
-                            fontSize: 13,
+                          style: AppDesignSystem.caption(context).copyWith(
+                            color: Colors.white.withValues(alpha: 0.7),
                           ),
                         ),
                       ],
@@ -278,18 +316,17 @@ class _SleepScreenState extends State<SleepScreen> with SingleTickerProviderStat
                 ),
               );
             },
-          ),
-        );
-      },
-    );
-  }
+          );
+        },
+      );
+    }
 
   Widget _buildMeditationsGrid() {
     return FutureBuilder<List<MeditationEntity>>(
       future: _sleepMeditations,
       builder: (context, snapshot) {
         if (!snapshot.hasData) {
-          return const Center(child: CircularProgressIndicator(color: Colors.white24));
+          return Center(child: CircularProgressIndicator(color: Theme.of(context).primaryColor.withValues(alpha: 0.3)));
         }
         
         final list = snapshot.data!;
@@ -297,14 +334,14 @@ class _SleepScreenState extends State<SleepScreen> with SingleTickerProviderStat
           return Container(
             padding: const EdgeInsets.all(40),
             decoration: BoxDecoration(
-              color: Colors.white.withOpacity(0.03),
+              color: Colors.white.withValues(alpha: 0.03),
               borderRadius: BorderRadius.circular(32),
-              border: Border.all(color: Colors.white.withOpacity(0.05)),
+              border: Border.all(color: Colors.white.withValues(alpha: 0.05)),
             ),
             child: Center(
               child: Text(
                 "No sleep meditations found.",
-                style: GoogleFonts.outfit(color: Colors.white38, fontSize: 16),
+                style: GoogleFonts.outfit(color: Theme.of(context).textTheme.bodySmall?.color?.withValues(alpha: 0.5), fontSize: 16),
               ),
             ),
           );
@@ -323,49 +360,42 @@ class _SleepScreenState extends State<SleepScreen> with SingleTickerProviderStat
                 Navigator.push(context, MaterialPageRoute(builder: (_) => const PlayerScreen()));
               },
               child: Container(
-                padding: const EdgeInsets.all(16),
+                padding: const EdgeInsets.all(AppDesignSystem.kSpace16),
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.03),
-                  borderRadius: BorderRadius.circular(28),
-                  border: Border.all(color: Colors.white.withOpacity(0.05)),
+                  color: Theme.of(context).cardColor,
+                  borderRadius: BorderRadius.circular(AppDesignSystem.kRadiusSmall),
+                  border: Border.all(color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
                 ),
                 child: Row(
                   children: [
                     ClipRRect(
-                      borderRadius: BorderRadius.circular(20),
-                      child: Image.network(med.thumbnailUrl, width: 72, height: 72, fit: BoxFit.cover),
+                      borderRadius: BorderRadius.circular(12),
+                      child: Image.network(med.thumbnailUrl, width: 64, height: 64, fit: BoxFit.cover),
                     ),
-                    const SizedBox(width: 20),
+                    const SizedBox(width: AppDesignSystem.kSpace16),
                     Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
                             med.title,
-                            style: GoogleFonts.outfit(
-                              color: Colors.white,
-                              fontWeight: FontWeight.bold,
-                              fontSize: 17,
-                            ),
+                            style: AppDesignSystem.bodyLarge(context).copyWith(fontWeight: FontWeight.bold),
                           ),
                           const SizedBox(height: 4),
                           Text(
                             "${med.duration ~/ 60} min • ${med.teacherName}",
-                            style: GoogleFonts.outfit(
-                              color: Colors.white.withOpacity(0.5),
-                              fontSize: 14,
-                            ),
+                            style: AppDesignSystem.caption(context).copyWith(color: AppColors.textSecondary),
                           ),
                         ],
                       ),
                     ),
                     Container(
-                      padding: const EdgeInsets.all(10),
+                      padding: const EdgeInsets.all(8),
                       decoration: BoxDecoration(
-                        color: Colors.white.withOpacity(0.08),
+                        color: Theme.of(context).primaryColor.withValues(alpha: 0.08),
                         shape: BoxShape.circle,
                       ),
-                      child: const Icon(Icons.play_arrow_rounded, color: Colors.white, size: 24),
+                      child: Icon(Icons.play_arrow_rounded, color: Theme.of(context).primaryColor, size: 20),
                     ),
                   ],
                 ),
@@ -401,13 +431,13 @@ class _SleepScreenState extends State<SleepScreen> with SingleTickerProviderStat
                     children: [
                       Text(
                         audio.currentMeditation!.title,
-                        style: GoogleFonts.outfit(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 15),
+                        style: AppDesignSystem.bodyLarge(context).copyWith(fontWeight: FontWeight.bold),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                       ),
                       Text(
                         "Playing now",
-                        style: GoogleFonts.outfit(color: Colors.white.withOpacity(0.5), fontSize: 12),
+                        style: AppDesignSystem.caption(context).copyWith(color: AppColors.textSecondary),
                       ),
                     ],
                   ),
@@ -415,7 +445,7 @@ class _SleepScreenState extends State<SleepScreen> with SingleTickerProviderStat
                 IconButton(
                   icon: Icon(
                     audio.isPlaying ? Icons.pause_circle_filled_rounded : Icons.play_circle_filled_rounded,
-                    color: Colors.white,
+                    color: Theme.of(context).primaryColor,
                     size: 40,
                   ),
                   onPressed: audio.playPause,
@@ -435,9 +465,9 @@ class _SleepScreenState extends State<SleepScreen> with SingleTickerProviderStat
       backgroundColor: Colors.transparent,
       builder: (context) {
         return Container(
-          decoration: const BoxDecoration(
-            color: Color(0xFF161E2E),
-            borderRadius: BorderRadius.vertical(top: Radius.circular(40)),
+          decoration: BoxDecoration(
+            color: Theme.of(context).scaffoldBackgroundColor,
+            borderRadius: const BorderRadius.vertical(top: Radius.circular(40)),
           ),
           padding: const EdgeInsets.fromLTRB(32, 16, 32, 40),
           child: Column(
@@ -446,17 +476,17 @@ class _SleepScreenState extends State<SleepScreen> with SingleTickerProviderStat
               Container(
                 width: 48,
                 height: 5,
-                decoration: BoxDecoration(color: Colors.white12, borderRadius: BorderRadius.circular(2.5)),
+                decoration: BoxDecoration(color: Theme.of(context).dividerColor.withValues(alpha: 0.2), borderRadius: BorderRadius.circular(2.5)),
               ),
               const SizedBox(height: 40),
               Text(
                 "Sleep Timer",
-                style: GoogleFonts.outfit(fontSize: 28, fontWeight: FontWeight.bold, color: Colors.white),
+                style: AppDesignSystem.h2(context),
               ),
-              const SizedBox(height: 12),
+              const SizedBox(height: AppDesignSystem.kSpace8),
               Text(
                 "Naturally fade out your audio",
-                style: GoogleFonts.outfit(color: Colors.white.withOpacity(0.5), fontSize: 16),
+                style: AppDesignSystem.bodyMedium(context).copyWith(color: AppColors.textSecondary),
               ),
               const SizedBox(height: 40),
               Wrap(
@@ -499,15 +529,16 @@ class _SleepScreenState extends State<SleepScreen> with SingleTickerProviderStat
         width: 100,
         height: 60,
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.primary : Colors.white.withOpacity(0.05),
+          color: isSelected ? Theme.of(context).primaryColor : Theme.of(context).cardColor,
           borderRadius: BorderRadius.circular(20),
-          boxShadow: isSelected ? [BoxShadow(color: AppColors.primary.withOpacity(0.3), blurRadius: 15)] : [],
+          border: isSelected ? null : Border.all(color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
+          boxShadow: isSelected ? [BoxShadow(color: Theme.of(context).primaryColor.withValues(alpha: 0.3), blurRadius: 15)] : [],
         ),
         child: Center(
           child: Text(
             label ?? "$minutes m",
             style: GoogleFonts.outfit(
-              color: isSelected ? Colors.white : Colors.white70,
+              color: isSelected ? Colors.white : Theme.of(context).textTheme.bodyLarge?.color?.withValues(alpha: 0.7),
               fontWeight: FontWeight.bold,
               fontSize: 16,
             ),

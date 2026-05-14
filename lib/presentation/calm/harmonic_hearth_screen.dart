@@ -107,7 +107,7 @@ class _HarmonicHearthScreenState extends State<HarmonicHearthScreen> with Ticker
                         center: Alignment.center,
                         radius: 1.5,
                         colors: [
-                          const Color(0xFF1E1B4B).withOpacity(0.3 * _glowController.value),
+                          const Color(0xFF1E1B4B).withValues(alpha: 0.3 * _glowController.value),
                           const Color(0xFF020617),
                         ],
                       ),
@@ -184,10 +184,10 @@ class _HarmonicHearthScreenState extends State<HarmonicHearthScreen> with Ticker
       child: Container(
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: _isPlaying ? AppColors.primary : Colors.white.withOpacity(0.1),
+          color: _isPlaying ? AppColors.primary : Colors.white.withValues(alpha: 0.1),
           shape: BoxShape.circle,
           boxShadow: _isPlaying ? [
-            BoxShadow(color: AppColors.primary.withOpacity(0.5), blurRadius: 20, spreadRadius: 2),
+            BoxShadow(color: AppColors.primary.withValues(alpha: 0.5), blurRadius: 20, spreadRadius: 2),
           ] : [],
         ),
         child: Icon(
@@ -329,7 +329,7 @@ class _HarmonicHearthScreenState extends State<HarmonicHearthScreen> with Ticker
               margin: const EdgeInsets.only(right: 12),
               padding: const EdgeInsets.symmetric(horizontal: 16),
               decoration: BoxDecoration(
-                color: selected ? AppColors.primary : Colors.white.withOpacity(0.05),
+                color: selected ? AppColors.primary : Colors.white.withValues(alpha: 0.05),
                 borderRadius: BorderRadius.circular(20),
                 border: Border.all(color: selected ? Colors.white30 : Colors.transparent),
               ),
@@ -368,9 +368,9 @@ class _WavePainter extends CustomPainter {
     final double amplitude = isPlaying ? 30.0 : 5.0;
     
     // Draw 3 layers of waves for "high quality" look
-    _drawWave(canvas, size, midY, amplitude * 1.0, animationValue, AppColors.primary.withOpacity(0.5), 1.0);
-    _drawWave(canvas, size, midY, amplitude * 0.7, animationValue + 0.5, const Color(0xFF6366F1).withOpacity(0.3), 1.5);
-    _drawWave(canvas, size, midY, amplitude * 0.4, animationValue + 1.2, const Color(0xFFA5B4FC).withOpacity(0.2), 2.0);
+    _drawWave(canvas, size, midY, amplitude * 1.0, animationValue, AppColors.primary.withValues(alpha: 0.5), 1.0);
+    _drawWave(canvas, size, midY, amplitude * 0.7, animationValue + 0.5, const Color(0xFF6366F1).withValues(alpha: 0.3), 1.5);
+    _drawWave(canvas, size, midY, amplitude * 0.4, animationValue + 1.2, const Color(0xFFA5B4FC).withValues(alpha: 0.2), 2.0);
   }
 
   void _drawWave(Canvas canvas, Size size, double midY, double amp, double phase, Color color, double speedMult) {
@@ -410,8 +410,8 @@ class _HearthGlow extends StatelessWidget {
         shape: BoxShape.circle,
         gradient: RadialGradient(
           colors: [
-            color.withOpacity(0.4),
-            color.withOpacity(0.1),
+            color.withValues(alpha: 0.4),
+            color.withValues(alpha: 0.1),
             Colors.transparent,
           ],
         ),

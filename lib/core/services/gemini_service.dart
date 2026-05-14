@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:google_generative_ai/google_generative_ai.dart';
+import 'package:http/http.dart' as http;
 
 class GeminiService {
   static final GeminiService _instance = GeminiService._internal();
@@ -15,12 +16,14 @@ class GeminiService {
       model: 'gemini-2.0-flash',
       apiKey: dotenv.env['GEMINI_API_KEY'] ?? '',
     );
+    debugPrint("Gemini model initialized with API Key: ${dotenv.env['GEMINI_API_KEY']}");
     return _model!;
   }
 
   /// Analyzes user's mobile usage behavior and returns a comprehensive AI report
   /// including stress prediction, behavior patterns, sleep prediction, and suggestions.
   Future<Map<String, dynamic>> analyzeUsageBehavior({
+    required String userName,
     required Map<String, int> todayAppUsage,
     required Map<String, int> weeklyAppBreakdown,
     required List<Map<String, dynamic>> weeklyHistory,
@@ -31,12 +34,16 @@ class GeminiService {
     String? sleepWindow,
     int? nightWakeups,
   }) async {
+    final provider = dotenv.env['AI_PROVIDER']?.toLowerCase() ?? 'gemini';
     final apiKey = dotenv.env['GEMINI_API_KEY'] ?? '';
-    if (apiKey.isEmpty || apiKey == 'your_gemini_api_key_here') {
-      throw Exception('GEMINI_API_KEY is not configured. Please add your API key to the .env file.');
-    }
+    final groqApiKey = dotenv.env['GROQ_API_KEY'] ?? '';
+    
+    debugPrint("AI Provider: $provider");
+    debugPrint("Gemini API Key: $apiKey");
+    debugPrint("Groq API Key: $groqApiKey");
 
     final prompt = _buildAnalysisPrompt(
+      userName: userName,
       todayAppUsage: todayAppUsage,
       weeklyAppBreakdown: weeklyAppBreakdown,
       weeklyHistory: weeklyHistory,
@@ -48,20 +55,84 @@ class GeminiService {
       nightWakeups: nightWakeups,
     );
 
-    try {
-      final response = await model.generateContent([Content.text(prompt)]);
-      final text = response.text ?? '';
-      debugPrint("Gemini raw response: $text");
+    debugPrint("Gemini Analysis Prompt: \n$prompt");
+    debugPrint("--- End of Gemini Analysis Prompt ---");
 
-      // Extract JSON from the response
-      return _parseResponse(text);
-    } catch (e) {
-      debugPrint("Gemini API error: $e");
-      rethrow;
+    if (provider == 'gemini') {
+      try {
+        final response = await _getGeminiResponse(prompt);
+        return _parseResponse(response);
+      } catch (e) {
+        debugPrint("Gemini failed, falling back to Groq: $e");
+        if (groqApiKey.isNotEmpty && groqApiKey != 'your_groq_api_key_here') {
+          final response = await _getGroqResponse(prompt);
+          return _parseResponse(response);
+        }
+        rethrow;
+      }
+    } else if (provider == 'groq') {
+      try {
+        final response = await _getGroqResponse(prompt);
+        return _parseResponse(response);
+      } catch (e) {
+        debugPrint("Groq failed, falling back to Gemini: $e");
+        if (apiKey.isNotEmpty && apiKey != 'your_gemini_api_key_here') {
+          final response = await _getGeminiResponse(prompt);
+          return _parseResponse(response);
+        }
+        rethrow;
+      }
+    } else {
+      throw Exception('Unsupported AI provider: $provider');
     }
   }
 
+  Future<String> _getGeminiResponse(String prompt) async {
+    final response = await model.generateContent([Content.text(prompt)]);
+    final text = response.text ?? '';
+    debugPrint("Gemini RAW AI response: \n$text");
+    debugPrint("--- End of Gemini RAW AI response ---");
+    return text;
+  }
+
+  Future<String> _getGroqResponse(String prompt) async {
+    final apiKey = dotenv.env['GROQ_API_KEY'] ?? '';
+    final modelName = dotenv.env['GROQ_MODEL'] ?? 'llama-3.3-70b-versatile';
+    
+    if (apiKey.isEmpty || apiKey == 'your_groq_api_key_here') {
+      throw Exception('GROQ_API_KEY is not configured.');
+    }
+
+    final url = Uri.parse('https://api.groq.com/openai/v1/chat/completions');
+    final response = await http.post(
+      url,
+      headers: {
+        'Authorization': 'Bearer $apiKey',
+        'Content-Type': 'application/json',
+      },
+      body: jsonEncode({
+        'model': modelName,
+        'messages': [
+          {'role': 'user', 'content': prompt}
+        ],
+        'temperature': 0.1,
+      }),
+    );
+
+    if (response.statusCode != 200) {
+      debugPrint("Groq API error: ${response.body}");
+      throw Exception('Groq API error: ${response.statusCode}');
+    }
+
+    final data = jsonDecode(response.body);
+    final text = data['choices'][0]['message']['content'] as String;
+    debugPrint("Groq RAW AI response: \n$text");
+    debugPrint("--- End of Groq RAW AI response ---");
+    return text;
+  }
+
   String _buildAnalysisPrompt({
+    required String userName,
     required Map<String, int> todayAppUsage,
     required Map<String, int> weeklyAppBreakdown,
     required List<Map<String, dynamic>> weeklyHistory,
@@ -73,7 +144,13 @@ class GeminiService {
     int? nightWakeups,
   }) {
     return '''
-You are an expert AI wellness analyst specializing in digital wellbeing, mental health assessment, and sleep science. Analyze the following mobile usage data for a user and provide a comprehensive wellness report.
+You are $userName's Personal AI Wellness Coach, an empathetic and data-driven expert in digital wellbeing, mental health, and sleep science. Your goal is to provide a deeply personalized, professional, and actionable wellness report based on their specific mobile usage patterns.
+
+## YOUR PERSONA
+- Address $userName directly and warmly.
+- Be encouraging but honest about digital habits.
+- Use data-driven insights to explain *why* you are making certain recommendations.
+- Avoid generic advice; instead, link suggestions directly to the apps they use most.
 
 ## USER'S MOBILE USAGE DATA
 
@@ -96,50 +173,52 @@ ${weeklyHistory.map((day) => '- ${day['date']}: ${day['totalMinutes']} minutes (
 
 ## REQUIRED ANALYSIS
 
-Analyze ALL the above data deeply and respond ONLY with valid JSON in exactly this format (no markdown, no code blocks, just raw JSON):
+Analyze ALL the above data deeply. Compare today's usage against the weekly history to find trends. Identify specific "trigger apps" that might be causing stress or sleep disruption.
+
+Respond ONLY with valid JSON in exactly this format (no markdown, no code blocks, just raw JSON). Use simple bullet points (-) and bold text (**) within the string values for better readability:
 
 {
   "stressLevel": <number 0-100>,
   "stressLabel": "<one of: Low, Moderate, High, Critical>",
-  "stressDescription": "<2-3 sentence explanation of why this stress level was predicted based on the data>",
+  "stressDescription": "<Personalized explanation mentioning $userName and their specific usage trends>",
   
   "behaviorPatterns": [
     {
-      "title": "<pattern name>",
-      "description": "<detailed explanation of the behavior pattern detected>",
+      "title": "<Specific pattern name>",
+      "description": "<Detailed explanation mentioning apps used and the impact on $userName's wellbeing>",
       "severity": "<low/medium/high>"
     }
   ],
   
   "sleepPrediction": {
-    "estimatedBedtime": "<predicted bedtime like 11:30 PM based on late-night usage patterns>",
+    "estimatedBedtime": "<Predicted bedtime based on their typical late-night activity>",
     "sleepQualityScore": <number 0-100>,
     "sleepQualityLabel": "<Poor/Fair/Good/Excellent>",
-    "analysis": "<2-3 sentence explanation about how their phone usage affects sleep>",
-    "idealBedtime": "<recommended ideal bedtime>"
+    "analysis": "<Specific analysis of how $userName's late-night app usage (mention apps) is affecting their recovery>",
+    "idealBedtime": "<Recommended bedtime based on their detected chronotype>"
   },
   
   "digitalWellbeing": {
     "overallScore": <number 0-100>,
     "label": "<Needs Attention/Fair/Good/Excellent>",
-    "topConcern": "<the #1 digital wellbeing concern>",
-    "positiveNote": "<one positive thing about their usage>"
+    "topConcern": "<The #1 specific app or behavior concern for $userName>",
+    "positiveNote": "<One specific positive habit found in their data>"
   },
   
   "suggestions": [
     {
-      "title": "<suggestion title>",
-      "description": "<actionable suggestion>",
+      "title": "<Action-oriented title>",
+      "description": "<Step-by-step actionable advice tailored to $userName's usage>",
       "priority": "<high/medium/low>",
       "category": "<one of: sleep, stress, focus, exercise, mindfulness>"
     }
   ],
   
   "weeklyTrend": "<improving/stable/declining>",
-  "motivationalMessage": "<a personalized, encouraging message for the user>"
+  "motivationalMessage": "<A warm, personalized note specifically for $userName about their journey today>"
 }
 
-Be thorough, empathetic, and data-driven in your analysis. Base sleep predictions on late-night usage patterns. Provide exactly 3-5 behavior patterns and 4-6 actionable suggestions.
+Be thorough, deeply empathetic, and reference specific data points from their history. Provide exactly 3-5 behavior patterns and 4-6 highly specific actionable suggestions.
 ''';
   }
 

@@ -75,14 +75,14 @@ class ScrollScoreScreen extends StatelessWidget {
             height: 260,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              border: Border.all(color: AppColors.detoxPrimary.withOpacity(0.05), width: 25),
+              border: Border.all(color: AppColors.detoxPrimary.withValues(alpha: 0.05), width: 25),
             ),
             child: Container(
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 border: Border.all(color: AppColors.detoxPrimary, width: 10),
                 boxShadow: [
-                  BoxShadow(color: AppColors.detoxPrimary.withOpacity(0.2), blurRadius: 20, spreadRadius: 5),
+                  BoxShadow(color: AppColors.detoxPrimary.withValues(alpha: 0.2), blurRadius: 20, spreadRadius: 5),
                 ],
               ),
               child: Center(
@@ -150,9 +150,9 @@ class ScrollScoreScreen extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: AppColors.detoxPrimary.withOpacity(0.05),
+        color: AppColors.detoxPrimary.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppColors.detoxPrimary.withOpacity(0.1)),
+        border: Border.all(color: AppColors.detoxPrimary.withValues(alpha: 0.1)),
       ),
       child: Row(
         children: [
@@ -183,7 +183,7 @@ class ScrollScoreScreen extends StatelessWidget {
                 child: LinearProgressIndicator(
                   value: val / 100,
                   minHeight: 8,
-                  backgroundColor: color.withOpacity(0.1),
+                  backgroundColor: color.withValues(alpha: 0.1),
                   valueColor: AlwaysStoppedAnimation<Color>(color),
                 ),
               ),

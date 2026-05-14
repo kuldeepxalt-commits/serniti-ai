@@ -45,7 +45,7 @@ class _MainScreenState extends State<MainScreen> {
         color: Theme.of(context).cardColor,
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(Theme.of(context).brightness == Brightness.light ? 0.04 : 0.2),
+            color: Colors.black.withValues(alpha: Theme.of(context).brightness == Brightness.light ? 0.04 : 0.2),
             blurRadius: 20,
             offset: const Offset(0, -5),
           ),
@@ -73,7 +73,7 @@ class _MainScreenState extends State<MainScreen> {
         duration: const Duration(milliseconds: 300),
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
         decoration: BoxDecoration(
-          color: isSelected ? AppColors.primary.withOpacity(0.1) : Colors.transparent,
+          color: isSelected ? AppColors.primary.withValues(alpha: 0.1) : Colors.transparent,
           borderRadius: BorderRadius.circular(20),
         ),
         child: Column(
@@ -81,14 +81,14 @@ class _MainScreenState extends State<MainScreen> {
           children: [
             Icon(
               icon,
-              color: isSelected ? AppColors.primary : AppColors.textSecondary.withOpacity(0.5),
+              color: isSelected ? AppColors.primary : AppColors.textSecondary.withValues(alpha: 0.5),
               size: 24,
             ),
             const SizedBox(height: 4),
             Text(
               label,
               style: GoogleFonts.outfit(
-                color: isSelected ? AppColors.primary : Theme.of(context).textTheme.bodySmall?.color?.withOpacity(0.5),
+                color: isSelected ? AppColors.primary : Theme.of(context).textTheme.bodySmall?.color?.withValues(alpha: 0.5),
                 fontSize: 11,
                 fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
               ),

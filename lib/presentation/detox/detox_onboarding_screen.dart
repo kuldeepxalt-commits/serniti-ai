@@ -50,7 +50,7 @@ class _DetoxOnboardingScreenState extends State<DetoxOnboardingScreen> {
         backgroundColor: Colors.transparent,
         elevation: 0,
         leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: AppColors.textMain),
+          icon: Icon(Icons.arrow_back, color: Theme.of(context).iconTheme.color),
           onPressed: () {
             if (_currentPage > 0) {
               _pageController.previousPage(
@@ -64,7 +64,7 @@ class _DetoxOnboardingScreenState extends State<DetoxOnboardingScreen> {
         ),
         title: Text(
           "Set Up Detox",
-          style: GoogleFonts.outfit(color: AppColors.textMain, fontWeight: FontWeight.bold),
+          style: GoogleFonts.outfit(color: Theme.of(context).textTheme.titleLarge?.color, fontWeight: FontWeight.bold),
         ),
       ),
       body: Column(
@@ -73,7 +73,7 @@ class _DetoxOnboardingScreenState extends State<DetoxOnboardingScreen> {
             padding: const EdgeInsets.symmetric(horizontal: 24.0),
             child: LinearProgressIndicator(
               value: (_currentPage + 1) / 4,
-              backgroundColor: AppColors.primary.withOpacity(0.1),
+              backgroundColor: Theme.of(context).primaryColor.withValues(alpha: 0.1),
               valueColor: const AlwaysStoppedAnimation<Color>(AppColors.primary),
               borderRadius: BorderRadius.circular(10),
             ),
@@ -111,7 +111,7 @@ class _DetoxOnboardingScreenState extends State<DetoxOnboardingScreen> {
                 width: 140,
                 height: 140,
                 decoration: BoxDecoration(
-                  color: AppColors.detoxPrimary.withOpacity(0.1),
+                  color: AppColors.detoxPrimary.withValues(alpha: 0.1),
                   shape: BoxShape.circle,
                 ),
               ),
@@ -121,7 +121,7 @@ class _DetoxOnboardingScreenState extends State<DetoxOnboardingScreen> {
                 right: 20,
                 child: RotationTransition(
                   turns: const AlwaysStoppedAnimation(0.1),
-                  child: Icon(Icons.auto_awesome_rounded, size: 32, color: AppColors.detoxAccent.withOpacity(0.6)),
+                  child: Icon(Icons.auto_awesome_rounded, size: 32, color: AppColors.detoxAccent.withValues(alpha: 0.6)),
                 ),
               ),
             ],
@@ -130,13 +130,13 @@ class _DetoxOnboardingScreenState extends State<DetoxOnboardingScreen> {
           Text(
             "Break the Scroll Habit",
             textAlign: TextAlign.center,
-            style: GoogleFonts.outfit(fontSize: 32, fontWeight: FontWeight.bold, color: AppColors.textMain),
+            style: GoogleFonts.outfit(fontSize: 32, fontWeight: FontWeight.bold, color: Theme.of(context).textTheme.headlineLarge?.color),
           ),
           const SizedBox(height: 16),
           Text(
             "Serenova helps you reduce reel addiction and regain focus.",
             textAlign: TextAlign.center,
-            style: GoogleFonts.outfit(color: AppColors.textSecondary, fontSize: 18, height: 1.5),
+            style: GoogleFonts.outfit(color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.7), fontSize: 18, height: 1.5),
           ),
           const Spacer(),
           SizedBox(
@@ -175,10 +175,10 @@ class _DetoxOnboardingScreenState extends State<DetoxOnboardingScreen> {
               child: Container(
                 padding: const EdgeInsets.all(24),
                 decoration: BoxDecoration(
-                  color: _selectedTime == opt ? AppColors.detoxPrimary : Colors.white,
+                  color: _selectedTime == opt ? AppColors.detoxPrimary : Theme.of(context).cardColor,
                   borderRadius: BorderRadius.circular(24),
                   boxShadow: _selectedTime == opt 
-                    ? [BoxShadow(color: AppColors.detoxPrimary.withOpacity(0.3), blurRadius: 15, offset: const Offset(0, 8))]
+                    ? [BoxShadow(color: AppColors.detoxPrimary.withValues(alpha: 0.3), blurRadius: 15, offset: const Offset(0, 8))]
                     : AppColors.premiumShadow,
                 ),
                 child: Row(
@@ -189,7 +189,7 @@ class _DetoxOnboardingScreenState extends State<DetoxOnboardingScreen> {
                       style: GoogleFonts.outfit(
                         fontSize: 18,
                         fontWeight: FontWeight.w600,
-                        color: _selectedTime == opt ? Colors.white : AppColors.textMain,
+                        color: _selectedTime == opt ? Colors.white : Theme.of(context).textTheme.bodyLarge?.color,
                       ),
                     ),
                     Container(
@@ -198,7 +198,7 @@ class _DetoxOnboardingScreenState extends State<DetoxOnboardingScreen> {
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
                         border: Border.all(
-                          color: _selectedTime == opt ? Colors.white : Colors.grey.withOpacity(0.3),
+                          color: _selectedTime == opt ? Colors.white : Colors.grey.withValues(alpha: 0.3),
                           width: 2,
                         ),
                         color: _selectedTime == opt ? Colors.white : Colors.transparent,
@@ -253,7 +253,7 @@ class _DetoxOnboardingScreenState extends State<DetoxOnboardingScreen> {
             return Container(
               margin: const EdgeInsets.only(bottom: 16),
               decoration: BoxDecoration(
-                color: Colors.white,
+                color: Theme.of(context).cardColor,
                 borderRadius: BorderRadius.circular(24),
                 boxShadow: AppColors.premiumShadow,
               ),
@@ -262,14 +262,14 @@ class _DetoxOnboardingScreenState extends State<DetoxOnboardingScreen> {
                 leading: Container(
                   padding: const EdgeInsets.all(12),
                   decoration: BoxDecoration(
-                    color: _getAppColor(app['name']!).withOpacity(0.1),
+                    color: _getAppColor(app['name']!).withValues(alpha: 0.1),
                     borderRadius: BorderRadius.circular(16),
                   ),
                   child: Icon(_getAppIcon(app['name']!), color: _getAppColor(app['name']!), size: 24),
                 ),
                 title: Text(
                   app['name']!,
-                  style: GoogleFonts.outfit(fontWeight: FontWeight.bold, fontSize: 18, color: AppColors.textMain),
+                  style: GoogleFonts.outfit(fontWeight: FontWeight.bold, fontSize: 18, color: Theme.of(context).textTheme.titleMedium?.color),
                 ),
                 trailing: Switch.adaptive(
                   value: isSelected,
@@ -324,7 +324,7 @@ class _DetoxOnboardingScreenState extends State<DetoxOnboardingScreen> {
                 Container(
                   padding: const EdgeInsets.all(32),
                   decoration: BoxDecoration(
-                    color: AppColors.detoxPrimary.withOpacity(0.05),
+                    color: AppColors.detoxPrimary.withValues(alpha: 0.05),
                     shape: BoxShape.circle,
                   ),
                   child: Text(
@@ -344,9 +344,9 @@ class _DetoxOnboardingScreenState extends State<DetoxOnboardingScreen> {
           SliderTheme(
             data: SliderTheme.of(context).copyWith(
               activeTrackColor: AppColors.detoxPrimary,
-              inactiveTrackColor: AppColors.detoxPrimary.withOpacity(0.1),
+              inactiveTrackColor: AppColors.detoxPrimary.withValues(alpha: 0.1),
               thumbColor: Colors.white,
-              overlayColor: AppColors.detoxPrimary.withOpacity(0.2),
+              overlayColor: AppColors.detoxPrimary.withValues(alpha: 0.2),
               trackHeight: 12,
               thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 18),
             ),
@@ -372,9 +372,9 @@ class _DetoxOnboardingScreenState extends State<DetoxOnboardingScreen> {
           Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              color: AppColors.detoxAccent.withOpacity(0.1),
+              color: AppColors.detoxAccent.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(20),
-              border: Border.all(color: AppColors.detoxAccent.withOpacity(0.2)),
+              border: Border.all(color: AppColors.detoxAccent.withValues(alpha: 0.2)),
             ),
             child: Row(
               children: [
@@ -417,7 +417,7 @@ class _DetoxOnboardingScreenState extends State<DetoxOnboardingScreen> {
           Container(
             padding: const EdgeInsets.all(32),
             decoration: BoxDecoration(
-              color: AppColors.detoxPrimary.withOpacity(0.1),
+              color: AppColors.detoxPrimary.withValues(alpha: 0.1),
               shape: BoxShape.circle,
             ),
             child: const Icon(Icons.security_rounded, size: 80, color: AppColors.detoxPrimary),
@@ -449,8 +449,8 @@ class _DetoxOnboardingScreenState extends State<DetoxOnboardingScreen> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text("Your data is private", style: GoogleFonts.outfit(fontWeight: FontWeight.bold, color: AppColors.textMain)),
-                      Text("We only track time spent in apps.", style: GoogleFonts.outfit(color: AppColors.textSecondary, fontSize: 14)),
+                      Text("Your data is private", style: GoogleFonts.outfit(fontWeight: FontWeight.bold, color: Theme.of(context).textTheme.titleMedium?.color)),
+                      Text("We only track time spent in apps.", style: GoogleFonts.outfit(color: Theme.of(context).textTheme.bodySmall?.color?.withValues(alpha: 0.6), fontSize: 14)),
                     ],
                   ),
                 ),
@@ -477,12 +477,14 @@ class _DetoxOnboardingScreenState extends State<DetoxOnboardingScreen> {
                 
                 if (Platform.isAndroid) {
                    await detox.checkUsagePermission();
+                   if (!context.mounted) return;
                    if (detox.hasUsagePermission) {
                      Navigator.pop(context);
                    } else {
                      _showPermissionGuidance(context);
                    }
                 } else {
+                   if (!context.mounted) return;
                    Navigator.pop(context);
                 }
               },

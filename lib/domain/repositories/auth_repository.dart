@@ -10,4 +10,5 @@ abstract class AuthRepository {
   Future<bool> sendOTP(String email);
   Future<bool> verifyOTP(String otp);
   Stream<UserEntity?> get authStateChanges;
+  Future<String?> getIdToken();
 }

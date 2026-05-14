@@ -43,7 +43,7 @@ class ZenFlowCategoriesScreen extends StatelessWidget {
               center: Alignment.topRight,
               radius: 1.5,
               colors: [
-                AppColors.primary.withOpacity(0.1),
+                AppColors.primary.withValues(alpha: 0.1),
                 Colors.transparent,
               ],
             ),
@@ -81,7 +81,7 @@ class ZenFlowCategoriesScreen extends StatelessWidget {
                       Container(
                         padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(
-                          color: catColor.withOpacity(0.1),
+                          color: catColor.withValues(alpha: 0.1),
                           shape: BoxShape.circle,
                         ),
                         child: Icon(

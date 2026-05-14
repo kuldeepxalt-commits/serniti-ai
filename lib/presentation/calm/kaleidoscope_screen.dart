@@ -54,10 +54,10 @@ class _KaleidoscopeScreenState extends State<KaleidoscopeScreen> {
               height: 300,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: Colors.purple.withOpacity(0.15),
+                color: Colors.purple.withValues(alpha: 0.15),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.purple.withOpacity(0.1),
+                    color: Colors.purple.withValues(alpha: 0.1),
                     blurRadius: 100,
                     spreadRadius: 50,
                   ),
@@ -73,10 +73,10 @@ class _KaleidoscopeScreenState extends State<KaleidoscopeScreen> {
               height: 250,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: Colors.blue.withOpacity(0.1),
+                color: Colors.blue.withValues(alpha: 0.1),
                 boxShadow: [
                   BoxShadow(
-                    color: Colors.blue.withOpacity(0.05),
+                    color: Colors.blue.withValues(alpha: 0.05),
                     blurRadius: 80,
                     spreadRadius: 40,
                   ),
@@ -132,9 +132,9 @@ class _KaleidoscopeScreenState extends State<KaleidoscopeScreen> {
               child: Container(
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
-                  color: Colors.white.withOpacity(0.05),
+                  color: Colors.white.withValues(alpha: 0.05),
                   shape: BoxShape.circle,
-                  border: Border.all(color: Colors.white.withOpacity(0.1)),
+                  border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
                 ),
                 child: const Icon(Icons.arrow_back_ios_new_rounded, color: Colors.white, size: 18),
               ),
@@ -183,7 +183,7 @@ class _KaleidoscopeScreenState extends State<KaleidoscopeScreen> {
                 style: GoogleFonts.outfit(
                   fontSize: 14,
                   height: 1.6,
-                  color: Colors.white.withOpacity(0.7),
+                  color: Colors.white.withValues(alpha: 0.7),
                 ),
               ),
             ],
@@ -220,7 +220,7 @@ class _KaleidoscopeScreenState extends State<KaleidoscopeScreen> {
                     subtitle,
                     style: GoogleFonts.outfit(
                       fontSize: 13,
-                      color: Colors.white.withOpacity(0.4),
+                      color: Colors.white.withValues(alpha: 0.4),
                     ),
                   ),
                 ],
@@ -258,7 +258,7 @@ class _KaleidoscopeScreenState extends State<KaleidoscopeScreen> {
                   borderRadius: BorderRadius.circular(24),
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withOpacity(0.3),
+                      color: Colors.black.withValues(alpha: 0.3),
                       blurRadius: 10,
                       offset: const Offset(0, 5),
                     ),
@@ -273,7 +273,7 @@ class _KaleidoscopeScreenState extends State<KaleidoscopeScreen> {
                         fit: BoxFit.cover,
                         width: double.infinity,
                         height: double.infinity,
-                        placeholder: (context, url) => Container(color: Colors.white.withOpacity(0.05)),
+                        placeholder: (context, url) => Container(color: Colors.white.withValues(alpha: 0.05)),
                         errorWidget: (context, url, error) => Container(
                           color: Colors.white10,
                           child: const Icon(Icons.broken_image_outlined, color: Colors.white24),
@@ -287,7 +287,7 @@ class _KaleidoscopeScreenState extends State<KaleidoscopeScreen> {
                               end: Alignment.bottomCenter,
                               colors: [
                                 Colors.transparent,
-                                Colors.black.withOpacity(0.7),
+                                Colors.black.withValues(alpha: 0.7),
                               ],
                             ),
                           ),
@@ -304,7 +304,7 @@ class _KaleidoscopeScreenState extends State<KaleidoscopeScreen> {
                             Container(
                               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
                               decoration: BoxDecoration(
-                                color: Colors.white.withOpacity(0.2),
+                                color: Colors.white.withValues(alpha: 0.2),
                                 borderRadius: BorderRadius.circular(6),
                               ),
                               child: Text(

@@ -10,6 +10,7 @@ import 'package:intl/intl.dart';
 import '../../core/utils/injection_container.dart' as di;
 import '../../core/services/gemini_service.dart';
 import '../../core/utils/notification_templates.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 
 class DetoxProvider extends ChangeNotifier {
   final ProgressRepository _progressRepository;
@@ -161,13 +162,20 @@ class DetoxProvider extends ChangeNotifier {
     try {
       final now = DateTime.now();
       final todayDate = DateTime(now.year, now.month, now.day);
+      final elapsedMinutes = now.difference(todayDate).inMinutes;
       
       List<AppUsageInfo> info = await AppUsage().getAppUsage(todayDate, now);
       
       Map<String, int> appUsage = {};
       for (var element in info) {
-        if (element.usage.inMinutes > 0) {
-          appUsage[element.appName] = element.usage.inMinutes;
+        int minutes = element.usage.inMinutes;
+        // Safety cap: Usage cannot exceed time elapsed since midnight (+ 1 min buffer)
+        if (minutes > elapsedMinutes + 1) {
+          minutes = elapsedMinutes;
+        }
+        
+        if (minutes > 0) {
+          appUsage[element.appName] = minutes;
         }
       }
 
@@ -330,7 +338,13 @@ class DetoxProvider extends ChangeNotifier {
       debugPrint("Starting AI Analysis for user: $_userId");
       final gemini = di.sl<GeminiService>(); 
       
+      // Get User Name from Firebase
+      final user = FirebaseAuth.instance.currentUser;
+      String userName = user?.displayName ?? 'Friend';
+      if (userName.isEmpty) userName = 'Friend';
+
       final result = await gemini.analyzeUsageBehavior(
+        userName: userName,
         todayAppUsage: _todayUsage!.appUsageMinutes,
         weeklyAppBreakdown: getAppBreakdown(7),
         weeklyHistory: _weeklyHistory.map((e) => {

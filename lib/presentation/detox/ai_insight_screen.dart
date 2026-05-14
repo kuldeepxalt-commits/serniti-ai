@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
-import '../../core/constants/app_colors.dart';
-import 'widgets/detox_widgets.dart';
-import 'detox_provider.dart';
-import '../../core/services/gemini_service.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:lottie/lottie.dart';
+import '../../core/theme/app_design_system.dart';
+import '../../core/constants/app_colors.dart';
+import '../detox/detox_provider.dart';
+import 'widgets/detox_widgets.dart';
 
 class DetoxAIInsightScreen extends StatefulWidget {
   const DetoxAIInsightScreen({super.key});
@@ -15,7 +15,6 @@ class DetoxAIInsightScreen extends StatefulWidget {
 }
 
 class _DetoxAIInsightScreenState extends State<DetoxAIInsightScreen> {
-  bool _isLoading = false;
   Map<String, dynamic>? _analysisResult;
   String? _error;
 
@@ -62,8 +61,8 @@ class _DetoxAIInsightScreenState extends State<DetoxAIInsightScreen> {
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
-          "AI Wellness Insight",
-          style: GoogleFonts.outfit(color: AppColors.textMain, fontWeight: FontWeight.bold),
+          "Your Wellness Guide",
+          style: AppDesignSystem.h3(context),
         ),
       ),
       body: isLoading 
@@ -111,7 +110,7 @@ class _DetoxAIInsightScreenState extends State<DetoxAIInsightScreen> {
           Container(
             padding: const EdgeInsets.all(32),
             decoration: BoxDecoration(
-              color: AppColors.detoxPrimary.withOpacity(0.1),
+              color: AppColors.detoxPrimary.withValues(alpha: 0.1),
               shape: BoxShape.circle,
             ),
             child: const Icon(Icons.auto_awesome_rounded, size: 80, color: AppColors.detoxPrimary),
@@ -132,7 +131,7 @@ class _DetoxAIInsightScreenState extends State<DetoxAIInsightScreen> {
             const SizedBox(height: 24),
             Container(
               padding: const EdgeInsets.all(16),
-              decoration: BoxDecoration(color: Colors.red.withOpacity(0.1), borderRadius: BorderRadius.circular(16)),
+              decoration: BoxDecoration(color: Colors.red.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(16)),
               child: Text(_error!, style: const TextStyle(color: Colors.red, fontWeight: FontWeight.bold)),
             ),
           ],
@@ -146,7 +145,7 @@ class _DetoxAIInsightScreenState extends State<DetoxAIInsightScreen> {
                 color: AppColors.detoxPrimary,
                 borderRadius: BorderRadius.circular(20),
                 boxShadow: [
-                  BoxShadow(color: AppColors.detoxPrimary.withOpacity(0.3), blurRadius: 20, offset: const Offset(0, 10)),
+                  BoxShadow(color: AppColors.detoxPrimary.withValues(alpha: 0.3), blurRadius: 20, offset: const Offset(0, 10)),
                 ],
               ),
               child: Center(
@@ -193,8 +192,8 @@ class _DetoxAIInsightScreenState extends State<DetoxAIInsightScreen> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          _buildScoreHeader(wellbeing['overallScore'] ?? 0, wellbeing['label'] ?? "Fair"),
-          const SizedBox(height: 24),
+          _buildScoreHeader(wellbeing['overallScore'] ?? 0, wellbeing['label'] ?? "Good"),
+          const SizedBox(height: AppDesignSystem.kSpace24),
           _buildStressSummary(res['stressLabel'] ?? "Moderate", res['stressDescription'] ?? ""),
           const SizedBox(height: 24),
           _buildSectionHeader("Sleep Prediction"),
@@ -276,16 +275,18 @@ class _DetoxAIInsightScreenState extends State<DetoxAIInsightScreen> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              _buildSleepInfo("Bedtime", sleep['estimatedBedtime'] ?? "N/A", Icons.bedtime_rounded),
-              _buildSleepInfo("Wakeups", "$wakeups", Icons.notifications_active_rounded),
+              Expanded(child: _buildSleepInfo("Bedtime", sleep['estimatedBedtime'] ?? "N/A", Icons.bedtime_rounded)),
+              const SizedBox(width: 16),
+              Expanded(child: _buildSleepInfo("Wakeups", "$wakeups", Icons.notifications_active_rounded)),
             ],
           ),
           const SizedBox(height: 16),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              _buildSleepInfo("Quality", sleep['sleepQualityLabel'] ?? "Fair", Icons.stars_rounded),
-              _buildSleepInfo("Ideal", sleep['idealBedtime'] ?? "10:30 PM", Icons.check_circle_rounded),
+              Expanded(child: _buildSleepInfo("Quality", sleep['sleepQualityLabel'] ?? "Fair", Icons.stars_rounded)),
+              const SizedBox(width: 16),
+              Expanded(child: _buildSleepInfo("Ideal", sleep['idealBedtime'] ?? "10:30 PM", Icons.check_circle_rounded)),
             ],
           ),
           const Divider(height: 32),
@@ -357,7 +358,7 @@ class _DetoxAIInsightScreenState extends State<DetoxAIInsightScreen> {
           Container(
             padding: const EdgeInsets.all(8),
             decoration: BoxDecoration(
-              color: (p['severity'] == 'high' ? Colors.red : Colors.orange).withOpacity(0.1),
+              color: (p['severity'] == 'high' ? Colors.red : Colors.orange).withValues(alpha: 0.1),
               shape: BoxShape.circle,
             ),
             child: Icon(Icons.trending_up_rounded, color: p['severity'] == 'high' ? Colors.red : Colors.orange, size: 18),
@@ -383,9 +384,9 @@ class _DetoxAIInsightScreenState extends State<DetoxAIInsightScreen> {
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: _getCategoryColor(s['category']).withOpacity(0.05),
+        color: _getCategoryColor(s['category']).withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: _getCategoryColor(s['category']).withOpacity(0.2)),
+        border: Border.all(color: _getCategoryColor(s['category']).withValues(alpha: 0.2)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

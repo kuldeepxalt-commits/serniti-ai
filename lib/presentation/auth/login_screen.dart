@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:provider/provider.dart';
+
+import '../../core/theme/app_design_system.dart';
 
 import '../../core/constants/app_colors.dart';
 import 'auth_provider.dart';
@@ -96,40 +99,31 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
               children: [
                 Center(
                   child: Container(
-                    padding: const EdgeInsets.all(20),
+                    padding: const EdgeInsets.all(AppDesignSystem.kSpace24),
                     decoration: BoxDecoration(
-                      color: AppColors.primary.withOpacity(0.05),
+                      color: AppColors.primary.withValues(alpha: 0.05),
                       shape: BoxShape.circle,
                     ),
                     child: Image.asset(
                       'assets/logo_without_bg.png',
-                      height: 100,
-                      width: 100,
+                      height: 80,
+                      width: 80,
                     ),
                   ),
                 ),
-                const SizedBox(height: 32),
+                const SizedBox(height: AppDesignSystem.kSpace32),
                 Text(
                   "Welcome Back",
-                  style: GoogleFonts.outfit(
-                    fontSize: 36,
-                    fontWeight: FontWeight.bold,
-                    color: Theme.of(context).textTheme.headlineLarge?.color,
-                    letterSpacing: -1,
-                  ),
+                  style: AppDesignSystem.h1(context),
                   textAlign: TextAlign.center,
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: AppDesignSystem.kSpace8),
                 Text(
                   "Continue your journey to mindfulness",
-                  style: GoogleFonts.outfit(
-                    fontSize: 16, 
-                    color: AppColors.textSecondary,
-                    fontWeight: FontWeight.w400,
-                  ),
+                  style: AppDesignSystem.bodyLarge(context).copyWith(color: AppColors.textSecondary),
                   textAlign: TextAlign.center,
                 ),
-                const SizedBox(height: 48),
+                const SizedBox(height: AppDesignSystem.kSpace48),
                 _buildTextField(
                   controller: _emailController,
                   hint: "Email Address",
@@ -172,7 +166,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                           borderRadius: BorderRadius.circular(32),
                           boxShadow: [
                             BoxShadow(
-                              color: AppColors.primary.withOpacity(0.3),
+                              color: AppColors.primary.withValues(alpha: 0.3),
                               blurRadius: 20,
                               offset: const Offset(0, 10),
                             ),
@@ -201,7 +195,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                 const SizedBox(height: 40),
                 Row(
                   children: [
-                    Expanded(child: Divider(color: Colors.grey.withOpacity(0.3))),
+                    Expanded(child: Divider(color: Colors.grey.withValues(alpha: 0.3))),
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 16),
                       child: Text(
@@ -209,35 +203,36 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
                         style: GoogleFonts.outfit(color: AppColors.textSecondary, fontWeight: FontWeight.w500),
                       ),
                     ),
-                    Expanded(child: Divider(color: Colors.grey.withOpacity(0.3))),
+                    Expanded(child: Divider(color: Colors.grey.withValues(alpha: 0.3))),
                   ],
                 ),
                 const SizedBox(height: 40),
                 GestureDetector(
                   onTap: _googleLogin,
                   child: Container(
-                    height: 64,
+                    height: 56,
                     decoration: BoxDecoration(
                       color: Theme.of(context).cardColor,
-                      borderRadius: BorderRadius.circular(32),
-                      border: Border.all(color: Theme.of(context).dividerColor.withOpacity(0.1)),
+                      borderRadius: BorderRadius.circular(AppDesignSystem.kRadiusCircular),
+                      border: Border.all(color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
                       boxShadow: Theme.of(context).brightness == Brightness.light ? AppColors.premiumShadow : [],
                     ),
                     child: Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Image.network(
-                          'https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg',
-                          height: 24,
+                        SvgPicture.network(
+                          'https://www.vectorlogo.zone/logos/google/google-icon.svg',
+                          height: 20,
+                          placeholderBuilder: (context) => const SizedBox(
+                            height: 20,
+                            width: 20,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          ),
                         ),
-                        const SizedBox(width: 12),
+                        const SizedBox(width: AppDesignSystem.kSpace12),
                         Text(
                           "Continue with Google",
-                          style: GoogleFonts.outfit(
-                            color: Theme.of(context).textTheme.bodyLarge?.color,
-                            fontSize: 17,
-                            fontWeight: FontWeight.w600,
-                          ),
+                          style: AppDesignSystem.bodyLarge(context),
                         ),
                       ],
                     ),
@@ -289,7 +284,7 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
         borderRadius: BorderRadius.circular(24),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(Theme.of(context).brightness == Brightness.light ? 0.03 : 0.2),
+            color: Colors.black.withValues(alpha: Theme.of(context).brightness == Brightness.light ? 0.03 : 0.2),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -302,13 +297,13 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
         style: GoogleFonts.outfit(color: Theme.of(context).textTheme.bodyLarge?.color, fontSize: 16),
         decoration: InputDecoration(
           hintText: hint,
-          hintStyle: GoogleFonts.outfit(color: AppColors.textSecondary.withOpacity(0.5)),
-          prefixIcon: Icon(icon, color: AppColors.primary.withOpacity(0.7), size: 22),
+          hintStyle: GoogleFonts.outfit(color: AppColors.textSecondary.withValues(alpha: 0.5)),
+          prefixIcon: Icon(icon, color: AppColors.primary.withValues(alpha: 0.7), size: 22),
           suffixIcon: isPassword
               ? IconButton(
                   icon: Icon(
                     obscureText ? Icons.visibility_off_rounded : Icons.visibility_rounded,
-                    color: AppColors.textSecondary.withOpacity(0.5),
+                    color: AppColors.textSecondary.withValues(alpha: 0.5),
                     size: 20,
                   ),
                   onPressed: onToggleVisibility,

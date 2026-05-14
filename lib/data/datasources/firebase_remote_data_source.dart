@@ -17,6 +17,7 @@ abstract class FirebaseRemoteDataSource {
   Future<bool> sendOTP(String email);
   Future<bool> verifyOTP(String otp);
   Stream<UserModel?> get authStateChanges;
+  Future<String?> getIdToken();
 
   // Meditations
   Future<List<MeditationModel>> getMeditationsByCategory(String category);

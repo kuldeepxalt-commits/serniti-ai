@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import '../../core/constants/app_colors.dart';
-import '../widgets/glass_card.dart';
 import 'breathing_screen.dart';
 import 'kaleidoscope_screen.dart';
 import 'sound_library_screen.dart';
 import 'harmonic_hearth_screen.dart';
-import '../home/category_meditations_screen.dart';
+import '../zenflow/zenflow_feed_screen.dart';
 
 class CalmScreen extends StatelessWidget {
   const CalmScreen({super.key});
@@ -66,21 +65,12 @@ class CalmScreen extends StatelessWidget {
                   const SizedBox(height: 20),
                   _buildCalmTile(
                     context,
-                    "Guided Sessions",
-                    "Personalized meditations for every mood.",
-                    Icons.self_improvement_rounded,
-                    const Color(0xFF059669),
-                    const Color(0xFFECFDF5),
-                    () {
-                      Navigator.push(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => const CategoryMeditationsScreen(
-                            category: "Stress Relief",
-                          ),
-                        ),
-                      );
-                    },
+                    "Mindful Reels",
+                    "Infinite nature loops for instant peace.",
+                    Icons.play_circle_fill_rounded,
+                    const Color(0xFF0D9488),
+                    const Color(0xFFF0FDFA),
+                    () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ZenFlowFeedScreen())),
                   ),
                   const SizedBox(height: 20),
                   _buildCalmTile(
@@ -134,7 +124,9 @@ class CalmScreen extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: bgColor,
+                color: Theme.of(context).brightness == Brightness.light 
+                    ? bgColor 
+                    : color.withValues(alpha: 0.15),
                 borderRadius: BorderRadius.circular(24),
               ),
               child: Icon(icon, color: color, size: 32),
@@ -156,7 +148,7 @@ class CalmScreen extends StatelessWidget {
                   Text(
                     subtitle,
                     style: GoogleFonts.outfit(
-                      color: AppColors.textSecondary.withOpacity(0.7), 
+                      color: Theme.of(context).textTheme.bodySmall?.color?.withValues(alpha: 0.6), 
                       fontSize: 14,
                       fontWeight: FontWeight.w400,
                     ),
@@ -164,7 +156,7 @@ class CalmScreen extends StatelessWidget {
                 ],
               ),
             ),
-            Icon(Icons.arrow_forward_ios_rounded, color: AppColors.textSecondary.withOpacity(0.2), size: 16),
+            Icon(Icons.arrow_forward_ios_rounded, color: AppColors.textSecondary.withValues(alpha: 0.2), size: 16),
           ],
         ),
       ),

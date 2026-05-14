@@ -31,8 +31,8 @@ class PlayerScreen extends StatelessWidget {
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
             colors: [
-              AppColors.primaryLight.withOpacity(0.5),
-              AppColors.background,
+              Theme.of(context).primaryColor.withValues(alpha: 0.05),
+              Theme.of(context).scaffoldBackgroundColor,
             ],
           ),
         ),
@@ -56,7 +56,7 @@ class PlayerScreen extends StatelessWidget {
                                 height: 280,
                                 decoration: BoxDecoration(
                                   shape: BoxShape.circle,
-                                  color: AppColors.primary.withOpacity(0.1),
+                                  color: AppColors.primary.withValues(alpha: 0.1),
                                 ),
                               ),
                             ),
@@ -69,7 +69,7 @@ class PlayerScreen extends StatelessWidget {
                                 borderRadius: BorderRadius.circular(40),
                                 boxShadow: [
                                   BoxShadow(
-                                    color: Colors.black.withOpacity(0.1),
+                                    color: Colors.black.withValues(alpha: 0.1),
                                     blurRadius: 30,
                                     offset: const Offset(0, 15),
                                   ),
@@ -90,7 +90,7 @@ class PlayerScreen extends StatelessWidget {
                         style: GoogleFonts.outfit(
                           fontSize: 32,
                           fontWeight: FontWeight.bold,
-                          color: AppColors.textMain,
+                          color: Theme.of(context).textTheme.headlineMedium?.color,
                           letterSpacing: -0.5,
                         ),
                       ),
@@ -99,7 +99,7 @@ class PlayerScreen extends StatelessWidget {
                         meditation.teacherName.isNotEmpty ? meditation.teacherName : "Serenity Guide",
                         style: GoogleFonts.outfit(
                           fontSize: 18,
-                          color: AppColors.textSecondary,
+                          color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.6),
                           fontWeight: FontWeight.w500,
                         ),
                       ),
@@ -126,7 +126,7 @@ class PlayerScreen extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           IconButton(
-            icon: const Icon(Icons.keyboard_arrow_down_rounded, size: 36, color: AppColors.textMain),
+            icon: Icon(Icons.keyboard_arrow_down_rounded, size: 36, color: Theme.of(context).iconTheme.color),
             onPressed: () => Navigator.pop(context),
           ),
           Row(
@@ -139,7 +139,7 @@ class PlayerScreen extends StatelessWidget {
                 onPressed: () => provider.toggleFavorite(),
               ),
               IconButton(
-                icon: const Icon(Icons.more_horiz_rounded, color: AppColors.textMain),
+                icon: Icon(Icons.more_horiz_rounded, color: Theme.of(context).iconTheme.color),
                 onPressed: () => _showMoreOptions(context),
               ),
             ],
@@ -159,10 +159,10 @@ class PlayerScreen extends StatelessWidget {
       data: SliderThemeData(
         trackHeight: 6,
         activeTrackColor: AppColors.primary,
-        inactiveTrackColor: AppColors.primary.withOpacity(0.1),
+        inactiveTrackColor: AppColors.primary.withValues(alpha: 0.1),
         thumbColor: AppColors.primary,
         thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 8),
-        overlayColor: AppColors.primary.withOpacity(0.1),
+        overlayColor: AppColors.primary.withValues(alpha: 0.1),
         trackShape: const RoundedRectSliderTrackShape(),
       ),
       child: Slider(
@@ -215,7 +215,7 @@ class PlayerScreen extends StatelessWidget {
               shape: BoxShape.circle,
               boxShadow: [
                 BoxShadow(
-                  color: AppColors.primary.withOpacity(0.4),
+                  color: AppColors.primary.withValues(alpha: 0.4),
                   blurRadius: 25,
                   offset: const Offset(0, 10),
                 ),
@@ -274,7 +274,7 @@ class PlayerScreen extends StatelessWidget {
     return ListTile(
       leading: Container(
         padding: const EdgeInsets.all(12),
-        decoration: BoxDecoration(color: Colors.white.withOpacity(0.1), borderRadius: BorderRadius.circular(16)),
+        decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.1), borderRadius: BorderRadius.circular(16)),
         child: Icon(icon, color: Colors.white),
       ),
       title: Text(title, style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white)),

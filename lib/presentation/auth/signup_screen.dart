@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../../core/theme/app_design_system.dart';
+
 import '../../core/constants/app_colors.dart';
 import 'auth_provider.dart';
 import 'otp_verification_screen.dart';
@@ -93,24 +95,16 @@ class _SignupScreenState extends State<SignupScreen> with SingleTickerProviderSt
               children: [
                 Text(
                   "Create Account",
-                  style: GoogleFonts.outfit(
-                    fontSize: 36,
-                    fontWeight: FontWeight.bold,
-                    color: Theme.of(context).textTheme.headlineLarge?.color,
-                    letterSpacing: -1,
-                  ),
+                  style: AppDesignSystem.h1(context),
                 ),
-                const SizedBox(height: 12),
+                const SizedBox(height: AppDesignSystem.kSpace12),
                 Text(
                   "Start your mindfulness journey today with a peaceful digital space.",
-                  style: GoogleFonts.outfit(
-                    fontSize: 16, 
+                  style: AppDesignSystem.bodyLarge(context).copyWith(
                     color: AppColors.textSecondary,
-                    fontWeight: FontWeight.w400,
-                    height: 1.5,
                   ),
                 ),
-                const SizedBox(height: 48),
+                const SizedBox(height: AppDesignSystem.kSpace48),
                 _buildTextField(
                   controller: _nameController,
                   hint: "Full Name",
@@ -147,7 +141,7 @@ class _SignupScreenState extends State<SignupScreen> with SingleTickerProviderSt
                               borderRadius: BorderRadius.circular(32),
                               boxShadow: [
                                 BoxShadow(
-                                  color: AppColors.primary.withOpacity(0.3),
+                                  color: AppColors.primary.withValues(alpha: 0.3),
                                   blurRadius: 20,
                                   offset: const Offset(0, 10),
                                 ),
@@ -176,9 +170,9 @@ class _SignupScreenState extends State<SignupScreen> with SingleTickerProviderSt
                           Container(
                             padding: const EdgeInsets.all(16),
                             decoration: BoxDecoration(
-                              color: Colors.red.withOpacity(0.05),
+                              color: Colors.red.withValues(alpha: 0.05),
                               borderRadius: BorderRadius.circular(20),
-                              border: Border.all(color: Colors.red.withOpacity(0.1)),
+                              border: Border.all(color: Colors.red.withValues(alpha: 0.1)),
                             ),
                             child: Row(
                               children: [
@@ -242,7 +236,7 @@ class _SignupScreenState extends State<SignupScreen> with SingleTickerProviderSt
         borderRadius: BorderRadius.circular(24),
         boxShadow: [
           BoxShadow(
-            color: Colors.black.withOpacity(Theme.of(context).brightness == Brightness.light ? 0.03 : 0.2),
+            color: Colors.black.withValues(alpha: Theme.of(context).brightness == Brightness.light ? 0.03 : 0.2),
             blurRadius: 10,
             offset: const Offset(0, 4),
           ),
@@ -255,13 +249,13 @@ class _SignupScreenState extends State<SignupScreen> with SingleTickerProviderSt
         style: GoogleFonts.outfit(color: Theme.of(context).textTheme.bodyLarge?.color, fontSize: 16),
         decoration: InputDecoration(
           hintText: hint,
-          hintStyle: GoogleFonts.outfit(color: AppColors.textSecondary.withOpacity(0.5)),
-          prefixIcon: Icon(icon, color: AppColors.primary.withOpacity(0.7), size: 22),
+          hintStyle: GoogleFonts.outfit(color: AppColors.textSecondary.withValues(alpha: 0.5)),
+          prefixIcon: Icon(icon, color: AppColors.primary.withValues(alpha: 0.7), size: 22),
           suffixIcon: isPassword
               ? IconButton(
                   icon: Icon(
                     obscureText ? Icons.visibility_off_rounded : Icons.visibility_rounded,
-                    color: AppColors.textSecondary.withOpacity(0.5),
+                    color: AppColors.textSecondary.withValues(alpha: 0.5),
                     size: 20,
                   ),
                   onPressed: onToggleVisibility,

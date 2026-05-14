@@ -14,12 +14,12 @@ class QuickCalmWidget extends StatelessWidget {
         width: double.infinity,
         padding: const EdgeInsets.all(24),
         decoration: BoxDecoration(
-          color: const Color(0xFFFAF2E7), // Warm peach/cream
+          color: Theme.of(context).primaryColor.withValues(alpha: 0.05),
           borderRadius: BorderRadius.circular(32),
-          border: Border.all(color: const Color(0xFFE67E22).withOpacity(0.1), width: 1.5),
+          border: Border.all(color: Theme.of(context).primaryColor.withValues(alpha: 0.1), width: 1.5),
           boxShadow: [
             BoxShadow(
-              color: const Color(0xFFE67E22).withOpacity(0.08),
+              color: Colors.black.withValues(alpha: Theme.of(context).brightness == Brightness.light ? 0.03 : 0.1),
               blurRadius: 20,
               offset: const Offset(0, 10),
             ),
@@ -29,11 +29,11 @@ class QuickCalmWidget extends StatelessWidget {
           children: [
             Container(
               padding: const EdgeInsets.all(14),
-              decoration: const BoxDecoration(
-                color: Colors.white,
+              decoration: BoxDecoration(
+                color: Theme.of(context).colorScheme.surface,
                 shape: BoxShape.circle,
               ),
-              child: const Icon(Icons.bolt_rounded, color: Color(0xFFE67E22), size: 28),
+              child: Icon(Icons.bolt_rounded, color: Theme.of(context).primaryColor, size: 28),
             ),
             const SizedBox(width: 20),
             Expanded(
@@ -45,14 +45,14 @@ class QuickCalmWidget extends StatelessWidget {
                     style: GoogleFonts.outfit(
                       fontSize: 20,
                       fontWeight: FontWeight.bold,
-                      color: const Color(0xFF5D4037),
+                      color: Theme.of(context).textTheme.titleLarge?.color,
                     ),
                   ),
                   const SizedBox(height: 4),
                   Text(
                     "1-minute calming reset",
                     style: GoogleFonts.outfit(
-                      color: const Color(0xFF8D6E63),
+                      color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.7),
                       fontSize: 14,
                       fontWeight: FontWeight.w400,
                     ),
@@ -63,10 +63,10 @@ class QuickCalmWidget extends StatelessWidget {
             Container(
               padding: const EdgeInsets.all(8),
               decoration: BoxDecoration(
-                color: const Color(0xFFE67E22).withOpacity(0.1),
+                color: Theme.of(context).primaryColor.withValues(alpha: 0.1),
                 borderRadius: BorderRadius.circular(12),
               ),
-              child: const Icon(Icons.arrow_forward_ios_rounded, color: Color(0xFFE67E22), size: 16),
+              child: Icon(Icons.arrow_forward_ios_rounded, color: Theme.of(context).primaryColor, size: 16),
             ),
           ],
         ),

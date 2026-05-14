@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
-import '../../core/constants/app_colors.dart';
-import 'detox_provider.dart';
-import 'widgets/detox_widgets.dart';
-import 'ai_insight_screen.dart';
-import '../../data/models/detox_model.dart';
 import 'package:intl/intl.dart';
+import '../../core/constants/app_colors.dart';
+import '../../core/theme/app_design_system.dart';
+import '../detox/detox_provider.dart';
+import '../../data/models/detox_model.dart';
+import '../detox/ai_insight_screen.dart';
+import 'widgets/detox_widgets.dart';
 
 class DetoxAnalyticsScreen extends StatefulWidget {
   const DetoxAnalyticsScreen({super.key});
@@ -50,8 +51,8 @@ class _DetoxAnalyticsScreenState extends State<DetoxAnalyticsScreen> {
           onPressed: () => Navigator.pop(context),
         ),
         title: Text(
-          "Digital Analytics",
-          style: GoogleFonts.outfit(color: AppColors.textMain, fontWeight: FontWeight.bold),
+          "Digital Wellness",
+          style: AppDesignSystem.h3(context),
         ),
       ),
       body: RefreshIndicator(
@@ -72,11 +73,11 @@ class _DetoxAnalyticsScreenState extends State<DetoxAnalyticsScreen> {
               const SizedBox(height: 32),
               _buildAIAnalysisNudge(context),
               const SizedBox(height: 32),
-              _buildSectionHeader("Usage Trends"),
-              const SizedBox(height: 8),
+              _buildSectionHeader("Your Usage Rhythm"),
+              const SizedBox(height: AppDesignSystem.kSpace8),
               Text(
-                "Tap a bar to see daily details",
-                style: GoogleFonts.outfit(color: AppColors.textSecondary, fontSize: 12),
+                "Tap a bar to see how your day flowed",
+                style: AppDesignSystem.caption(context),
               ),
               const SizedBox(height: 16),
               _buildPremiumChart(history),
@@ -86,8 +87,8 @@ class _DetoxAnalyticsScreenState extends State<DetoxAnalyticsScreen> {
               ],
               const SizedBox(height: 32),
               _buildInsightCard(detox),
-              const SizedBox(height: 32),
-              _buildSectionHeader("${_selectedDays == 7 ? 'Weekly' : 'Monthly'} App Breakdown"),
+              const SizedBox(height: AppDesignSystem.kSpace32),
+              _buildSectionHeader("${_selectedDays == 7 ? 'Weekly' : 'Monthly'} App Harmony"),
               const SizedBox(height: 16),
               ..._buildAppBreakdown(detox.getAppBreakdown(_selectedDays)),
               const SizedBox(height: 40),
@@ -102,7 +103,7 @@ class _DetoxAnalyticsScreenState extends State<DetoxAnalyticsScreen> {
     return Container(
       padding: const EdgeInsets.all(4),
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: Theme.of(context).cardColor,
         borderRadius: BorderRadius.circular(16),
         boxShadow: AppColors.premiumShadow,
       ),
@@ -131,7 +132,7 @@ class _DetoxAnalyticsScreenState extends State<DetoxAnalyticsScreen> {
             child: Text(
               label,
               style: GoogleFonts.outfit(
-                color: isSelected ? Colors.white : AppColors.textSecondary,
+                color: isSelected ? Colors.white : Theme.of(context).textTheme.bodySmall?.color?.withValues(alpha: 0.6),
                 fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
               ),
             ),
@@ -222,9 +223,9 @@ class _DetoxAnalyticsScreenState extends State<DetoxAnalyticsScreen> {
                         width: _selectedDays == 7 ? 32 : 24,
                         alignment: Alignment.bottomCenter,
                         decoration: BoxDecoration(
-                          color: AppColors.detoxPrimary.withOpacity(0.03),
+                          color: AppColors.detoxPrimary.withValues(alpha: 0.03),
                           borderRadius: BorderRadius.circular(8),
-                          border: isSelected ? Border.all(color: AppColors.detoxPrimary.withOpacity(0.3)) : null,
+                          border: isSelected ? Border.all(color: AppColors.detoxPrimary.withValues(alpha: 0.3)) : null,
                         ),
                         child: AnimatedContainer(
                           duration: const Duration(milliseconds: 500),
@@ -232,13 +233,13 @@ class _DetoxAnalyticsScreenState extends State<DetoxAnalyticsScreen> {
                           width: _selectedDays == 7 ? 32 : 24,
                           decoration: BoxDecoration(
                             gradient: LinearGradient(
-                              colors: isSelected ? AppColors.detoxGradient : [AppColors.detoxPrimary.withOpacity(0.4), AppColors.detoxPrimary.withOpacity(0.6)],
+                              colors: isSelected ? AppColors.detoxGradient : [AppColors.detoxPrimary.withValues(alpha: 0.4), AppColors.detoxPrimary.withValues(alpha: 0.6)],
                               begin: Alignment.topCenter,
                               end: Alignment.bottomCenter,
                             ),
                             borderRadius: BorderRadius.circular(8),
                             boxShadow: isSelected ? [
-                              BoxShadow(color: AppColors.detoxPrimary.withOpacity(0.3), blurRadius: 8),
+                              BoxShadow(color: AppColors.detoxPrimary.withValues(alpha: 0.3), blurRadius: 8),
                             ] : null,
                           ),
                         ),
@@ -267,9 +268,9 @@ class _DetoxAnalyticsScreenState extends State<DetoxAnalyticsScreen> {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: AppColors.detoxPrimary.withOpacity(0.05),
+        color: AppColors.detoxPrimary.withValues(alpha: 0.05),
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: AppColors.detoxPrimary.withOpacity(0.1)),
+        border: Border.all(color: AppColors.detoxPrimary.withValues(alpha: 0.1)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -367,15 +368,15 @@ class _DetoxAnalyticsScreenState extends State<DetoxAnalyticsScreen> {
       margin: const EdgeInsets.only(bottom: 12),
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
       decoration: BoxDecoration(
-        color: Colors.white,
-        borderRadius: BorderRadius.circular(20),
+        color: Theme.of(context).cardColor,
+        borderRadius: BorderRadius.circular(24),
         boxShadow: AppColors.premiumShadow,
       ),
       child: Row(
         children: [
           Container(
             padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(color: AppColors.detoxPrimary.withOpacity(0.05), shape: BoxShape.circle),
+            decoration: BoxDecoration(color: AppColors.detoxPrimary.withValues(alpha: 0.05), shape: BoxShape.circle),
             child: Icon(_getAppIcon(app), color: AppColors.detoxPrimary, size: 18),
           ),
           const SizedBox(width: 16),
@@ -414,15 +415,15 @@ class _DetoxAnalyticsScreenState extends State<DetoxAnalyticsScreen> {
                 const SizedBox(height: 4),
                 Text(
                   "Analyze your entire period\nfor sleep & stress insights",
-                  style: GoogleFonts.outfit(color: Colors.white.withOpacity(0.8), fontSize: 13),
+                  style: GoogleFonts.outfit(color: Colors.white.withValues(alpha: 0.8), fontSize: 13),
                 ),
               ],
             ),
             const Spacer(),
             Container(
               padding: const EdgeInsets.all(12),
-              decoration: BoxDecoration(color: Colors.white24, shape: BoxShape.circle),
-              child: const Icon(Icons.auto_awesome_rounded, color: Colors.white, size: 24),
+              decoration: BoxDecoration(color: Theme.of(context).primaryColor.withValues(alpha: 0.1), shape: BoxShape.circle),
+              child: Icon(Icons.auto_awesome_rounded, color: Theme.of(context).primaryColor, size: 24),
             ),
           ],
         ),

@@ -54,8 +54,8 @@ class _BreathingCircleState extends State<BreathingCircle> with SingleTickerProv
                 shape: BoxShape.circle,
                 gradient: RadialGradient(
                   colors: [
-                    AppColors.detoxPrimary.withOpacity(0.2),
-                    AppColors.detoxPrimary.withOpacity(0.0),
+                    AppColors.detoxPrimary.withValues(alpha: 0.2),
+                    AppColors.detoxPrimary.withValues(alpha: 0.0),
                   ],
                 ),
               ),
@@ -67,7 +67,7 @@ class _BreathingCircleState extends State<BreathingCircle> with SingleTickerProv
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
                 border: Border.all(
-                  color: AppColors.detoxPrimary.withOpacity(0.3),
+                  color: AppColors.detoxPrimary.withValues(alpha: 0.3),
                   width: 2,
                 ),
               ),
@@ -85,7 +85,7 @@ class _BreathingCircleState extends State<BreathingCircle> with SingleTickerProv
                 ),
                 boxShadow: [
                   BoxShadow(
-                    color: AppColors.detoxPrimary.withOpacity(0.3),
+                    color: AppColors.detoxPrimary.withValues(alpha: 0.3),
                     blurRadius: 30,
                     spreadRadius: 5,
                   ),

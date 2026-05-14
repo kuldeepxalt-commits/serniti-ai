@@ -34,11 +34,11 @@ class GlassCard extends StatelessWidget {
           height: height,
           padding: padding,
           decoration: BoxDecoration(
-            color: gradient != null ? null : (color ?? Colors.white).withOpacity(0.1),
+            color: gradient != null ? null : (color ?? Theme.of(context).colorScheme.surface).withValues(alpha: 0.1),
             gradient: gradient,
             borderRadius: BorderRadius.circular(borderRadius),
             border: Border.all(
-              color: (color ?? Colors.white).withOpacity(0.2),
+              color: (color ?? Theme.of(context).colorScheme.surface).withValues(alpha: 0.2),
               width: 1.5,
             ),
           ),

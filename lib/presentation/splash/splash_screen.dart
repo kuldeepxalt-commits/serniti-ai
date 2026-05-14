@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../../core/constants/app_colors.dart';
-import '../onboarding/onboarding_screen.dart';
+import '../onboarding/serenity_onboarding_screen.dart';
 import '../auth/auth_provider.dart';
 import '../home/main_screen.dart';
 import 'package:provider/provider.dart';
@@ -34,7 +34,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
 
   void _navigateToNext() {
     final auth = context.read<AuthProvider>();
-    final nextPage = auth.currentUser != null ? const MainScreen() : const OnboardingScreen();
+    final nextPage = auth.currentUser != null ? const MainScreen() : const SerenityOnboardingScreen();
 
     Navigator.of(context).pushReplacement(
       PageRouteBuilder(
@@ -71,7 +71,7 @@ class _SplashScreenState extends State<SplashScreen> with SingleTickerProviderSt
                   shape: BoxShape.circle,
                   boxShadow: [
                     BoxShadow(
-                      color: AppColors.primary.withOpacity(0.2),
+                      color: AppColors.primary.withValues(alpha: 0.2),
                       blurRadius: 20,
                       spreadRadius: 5,
                     ),

@@ -401,4 +401,10 @@ class FirebaseRemoteDataSourceImpl implements FirebaseRemoteDataSource {
         .doc(hourStr)
         .set(record.toMap());
   }
+  @override
+  Future<String?> getIdToken() async {
+    final user = auth.currentUser;
+    if (user == null) return null;
+    return await user.getIdToken();
+  }
 }

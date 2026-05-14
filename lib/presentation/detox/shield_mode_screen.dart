@@ -16,11 +16,11 @@ class _FocusShieldScreenState extends State<FocusShieldScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        title: Text("Focus Shield", style: GoogleFonts.outfit(color: AppColors.textMain, fontWeight: FontWeight.bold)),
+        title: Text("Focus Shield", style: GoogleFonts.outfit(color: Theme.of(context).textTheme.titleLarge?.color, fontWeight: FontWeight.bold)),
       ),
       body: Padding(
         padding: const EdgeInsets.all(32.0),
@@ -32,7 +32,7 @@ class _FocusShieldScreenState extends State<FocusShieldScreen> {
               height: 160,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: _isActive ? AppColors.detoxPrimary.withOpacity(0.1) : Colors.grey.withOpacity(0.05),
+                color: _isActive ? AppColors.detoxPrimary.withValues(alpha: 0.1) : Colors.grey.withValues(alpha: 0.05),
               ),
               child: Icon(
                 _isActive ? Icons.shield_rounded : Icons.shield_outlined,
@@ -43,7 +43,7 @@ class _FocusShieldScreenState extends State<FocusShieldScreen> {
             const SizedBox(height: 48),
             Text(
               _isActive ? "Shield Active" : "Shield Inactive",
-              style: GoogleFonts.outfit(fontSize: 28, fontWeight: FontWeight.bold, color: AppColors.textMain),
+              style: GoogleFonts.outfit(fontSize: 28, fontWeight: FontWeight.bold, color: Theme.of(context).textTheme.headlineMedium?.color),
             ),
             const SizedBox(height: 16),
             Text(
@@ -58,7 +58,7 @@ class _FocusShieldScreenState extends State<FocusShieldScreen> {
                 width: double.infinity,
                 height: 80,
                 decoration: BoxDecoration(
-                  color: _isActive ? AppColors.detoxPrimary : AppColors.background,
+                  color: _isActive ? AppColors.detoxPrimary : Theme.of(context).scaffoldBackgroundColor,
                   borderRadius: BorderRadius.circular(40),
                   border: Border.all(color: AppColors.detoxPrimary, width: 2),
                 ),

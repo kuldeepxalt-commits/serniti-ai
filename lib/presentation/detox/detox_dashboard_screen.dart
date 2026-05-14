@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'dart:io';
 import 'package:google_fonts/google_fonts.dart';
 import 'package:provider/provider.dart';
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:intl/intl.dart';
 import '../../core/constants/app_colors.dart';
 import 'detox_provider.dart';
 import 'detox_onboarding_screen.dart';
@@ -34,6 +36,7 @@ import '../home/widgets/daily_routine_widget.dart';
 import '../home/widgets/quick_calm_widget.dart';
 import '../widgets/glass_card.dart';
 import '../zenflow/zenflow_feed_screen.dart';
+import 'guided_detox_screen.dart';
 
 class DetoxDashboardScreen extends StatefulWidget {
   const DetoxDashboardScreen({super.key});
@@ -75,7 +78,7 @@ class _DetoxDashboardScreenState extends State<DetoxDashboardScreen> with Single
   Widget build(BuildContext context) {
     return Scaffold(
       extendBodyBehindAppBar: true,
-      backgroundColor: AppColors.background,
+      backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -83,11 +86,11 @@ class _DetoxDashboardScreenState extends State<DetoxDashboardScreen> with Single
         centerTitle: false,
         actions: [
           IconButton(
-            icon: const Icon(Icons.bar_chart_rounded, color: AppColors.textMain),
+            icon: Icon(Icons.bar_chart_rounded, color: Theme.of(context).iconTheme.color),
             onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => DetoxAnalyticsScreen())),
           ),
           IconButton(
-            icon: const Icon(Icons.psychology_rounded, color: AppColors.textMain),
+            icon: Icon(Icons.psychology_rounded, color: Theme.of(context).iconTheme.color),
             onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => DetoxAIInsightScreen())),
           ),
           const SizedBox(width: 8),
@@ -103,7 +106,7 @@ class _DetoxDashboardScreenState extends State<DetoxDashboardScreen> with Single
               height: 300,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: AppColors.detoxPrimary.withOpacity(0.05),
+                color: AppColors.detoxPrimary.withValues(alpha: 0.05),
               ),
             ),
           ),
@@ -142,10 +145,9 @@ class _DetoxDashboardScreenState extends State<DetoxDashboardScreen> with Single
                       ),
                       child: _buildScrollSummaryContent(totalMinutes, settings.dailyLimitMinutes, progress),
                     ),
-                    const SizedBox(height: 32),
                     _buildGlassSection("Wellness Vitals", _buildDigitalVitals(detox, usage)),
                     const SizedBox(height: 24),
-                    _buildGlassSection("AI Wellness Insight", _buildLiveAIInsights(detox)),
+                    _buildGlassSection("Mental Energy Meter", _buildMentalEnergyMeter(context, energyLevel, progress, detox, usage)),
                     const SizedBox(height: 32),
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -164,20 +166,11 @@ class _DetoxDashboardScreenState extends State<DetoxDashboardScreen> with Single
                     const SizedBox(height: 16),
                     _buildResetToolsGrid(context),
                     const SizedBox(height: 32),
-                    _buildGlassSection("Mental Energy Meter", _buildMentalEnergyMeter(energyLevel, progress)),
-                    const SizedBox(height: 32),
                     _buildSectionHeader("Mood & Insights"),
                     const SizedBox(height: 16),
                     const GlassCard(padding: EdgeInsets.all(20), child: MoodTrackerWidget()),
-                    const SizedBox(height: 32),
-                    _buildSectionHeader("Daily Routine"),
                     const SizedBox(height: 16),
                     const GlassCard(padding: EdgeInsets.all(20), child: DailyRoutineWidget()),
-                    const SizedBox(height: 24),
-                    GlassCard(
-                      padding: const EdgeInsets.all(20),
-                      child: _buildMentalStateInsightContent(detox, usage),
-                    ),
                     const SizedBox(height: 32),
                     _buildGlassSection("Usage Analytics", Column(
                       children: [
@@ -231,8 +224,13 @@ class _DetoxDashboardScreenState extends State<DetoxDashboardScreen> with Single
     final user = context.watch<AuthProvider>().currentUser;
     final hour = DateTime.now().hour;
     String greeting = "Good Evening";
-    if (hour < 12) greeting = "Good Morning";
-    else if (hour < 17) greeting = "Good Afternoon";
+    if (hour >= 0 && hour < 5) {
+      greeting = "Good Night";
+    } else if (hour < 12) {
+      greeting = "Good Morning";
+    } else if (hour < 17) {
+      greeting = "Good Afternoon";
+    }
 
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -242,11 +240,11 @@ class _DetoxDashboardScreenState extends State<DetoxDashboardScreen> with Single
           children: [
             Text(
               greeting,
-              style: GoogleFonts.outfit(fontSize: 16, color: AppColors.textSecondary, fontWeight: FontWeight.w500),
+              style: GoogleFonts.outfit(fontSize: 16, color: Theme.of(context).textTheme.bodySmall?.color?.withValues(alpha: 0.6), fontWeight: FontWeight.w500),
             ),
             Text(
               user?.name ?? "Guest",
-              style: GoogleFonts.outfit(fontSize: 28, fontWeight: FontWeight.bold, color: AppColors.textMain, letterSpacing: -0.5),
+              style: GoogleFonts.outfit(fontSize: 28, fontWeight: FontWeight.bold, color: Theme.of(context).textTheme.headlineMedium?.color, letterSpacing: -0.5),
             ),
           ],
         ),
@@ -254,20 +252,23 @@ class _DetoxDashboardScreenState extends State<DetoxDashboardScreen> with Single
           padding: const EdgeInsets.all(3),
           decoration: BoxDecoration(
             shape: BoxShape.circle,
-            border: Border.all(color: AppColors.detoxPrimary.withOpacity(0.2), width: 2),
+            border: Border.all(color: AppColors.detoxPrimary.withValues(alpha: 0.2), width: 2),
           ),
           child: CircleAvatar(
             radius: 26,
-            backgroundColor: AppColors.detoxPrimary.withOpacity(0.1),
-            backgroundImage: (user?.photoUrl != null && user!.photoUrl!.isNotEmpty) 
-                ? NetworkImage(user.photoUrl!) 
-                : null,
-            onBackgroundImageError: (exception, stackTrace) {
-              // Silently handle image load errors
-            },
-            child: (user?.photoUrl == null || user!.photoUrl!.isEmpty) 
-                ? const Icon(Icons.person_rounded, color: AppColors.detoxPrimary) 
-                : null,
+            backgroundColor: AppColors.detoxPrimary.withValues(alpha: 0.1),
+            child: ClipOval(
+              child: (user?.photoUrl != null && user!.photoUrl!.isNotEmpty)
+                  ? CachedNetworkImage(
+                      imageUrl: user.photoUrl!,
+                      fit: BoxFit.cover,
+                      width: 52,
+                      height: 52,
+                      placeholder: (context, url) => const CircularProgressIndicator(strokeWidth: 2),
+                      errorWidget: (context, url, error) => const Icon(Icons.person_rounded, color: AppColors.detoxPrimary),
+                    )
+                  : const Icon(Icons.person_rounded, color: AppColors.detoxPrimary),
+            ),
           ),
         ),
       ],
@@ -278,6 +279,17 @@ class _DetoxDashboardScreenState extends State<DetoxDashboardScreen> with Single
     return FutureBuilder<List<VideoEntity>>(
       future: di.sl<ZenFlowUseCases>().getVideos(),
       builder: (context, snapshot) {
+        if (snapshot.hasError) {
+          return SizedBox(
+            height: 180,
+            child: Center(
+              child: Text(
+                "Could not load reels at this time",
+                style: GoogleFonts.outfit(color: Theme.of(context).textTheme.bodySmall?.color?.withValues(alpha: 0.5), fontSize: 13),
+              ),
+            ),
+          );
+        }
         if (!snapshot.hasData || snapshot.data!.isEmpty) {
           return const SizedBox(height: 180, child: Center(child: CircularProgressIndicator()));
         }
@@ -296,7 +308,7 @@ class _DetoxDashboardScreenState extends State<DetoxDashboardScreen> with Single
                   margin: const EdgeInsets.only(right: 16),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(24),
-                    color: Colors.white.withOpacity(0.05),
+                    color: Theme.of(context).primaryColor.withValues(alpha: 0.1),
                   ),
                   clipBehavior: Clip.antiAlias,
                   child: Stack(
@@ -307,7 +319,7 @@ class _DetoxDashboardScreenState extends State<DetoxDashboardScreen> with Single
                           fit: BoxFit.cover,
                           errorBuilder: (context, error, stackTrace) {
                             return Container(
-                              color: AppColors.detoxPrimary.withOpacity(0.1),
+                              color: AppColors.detoxPrimary.withValues(alpha: 0.1),
                               child: const Icon(Icons.movie_filter_rounded, color: AppColors.detoxPrimary, size: 40),
                             );
                           },
@@ -316,7 +328,7 @@ class _DetoxDashboardScreenState extends State<DetoxDashboardScreen> with Single
                       Container(
                         decoration: BoxDecoration(
                           gradient: LinearGradient(
-                            colors: [Colors.black.withOpacity(0.1), Colors.black.withOpacity(0.7)],
+                            colors: [Colors.black.withValues(alpha: 0.1), Colors.black.withValues(alpha: 0.7)],
                             begin: Alignment.topCenter,
                             end: Alignment.bottomCenter,
                           ),
@@ -330,7 +342,7 @@ class _DetoxDashboardScreenState extends State<DetoxDashboardScreen> with Single
                           video.title,
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
-                          style: GoogleFonts.outfit(color: Colors.white, fontSize: 13, fontWeight: FontWeight.bold),
+                          style: GoogleFonts.outfit(color: Theme.of(context).primaryColor, fontSize: 13, fontWeight: FontWeight.bold),
                         ),
                       ),
                       const Center(child: Icon(Icons.play_circle_outline, color: Colors.white, size: 32)),
@@ -361,7 +373,7 @@ class _DetoxDashboardScreenState extends State<DetoxDashboardScreen> with Single
         children: [
           Container(
             padding: const EdgeInsets.all(12),
-            decoration: BoxDecoration(color: AppColors.detoxAccent.withOpacity(0.1), shape: BoxShape.circle),
+            decoration: BoxDecoration(color: AppColors.detoxAccent.withValues(alpha: 0.1), shape: BoxShape.circle),
             child: const Icon(Icons.speed_rounded, color: AppColors.detoxAccent, size: 24),
           ),
           const SizedBox(width: 20),
@@ -389,11 +401,11 @@ class _DetoxDashboardScreenState extends State<DetoxDashboardScreen> with Single
             children: [
               Text(
                 "Today's Scroll Time",
-                style: GoogleFonts.outfit(color: Colors.white.withOpacity(0.8), fontSize: 16, fontWeight: FontWeight.w500),
+                style: GoogleFonts.outfit(color: Colors.white.withValues(alpha: 0.8), fontSize: 16, fontWeight: FontWeight.w500),
               ),
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
-                decoration: BoxDecoration(color: Colors.white.withOpacity(0.2), borderRadius: BorderRadius.circular(10)),
+                decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.2), borderRadius: BorderRadius.circular(10)),
                 child: Row(
                   children: [
                     const Icon(Icons.timer_rounded, color: Colors.white, size: 14),
@@ -429,7 +441,7 @@ class _DetoxDashboardScreenState extends State<DetoxDashboardScreen> with Single
                 style: GoogleFonts.outfit(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 13),
               ),
               style: TextButton.styleFrom(
-                backgroundColor: Colors.white.withOpacity(0.1),
+                backgroundColor: Colors.white.withValues(alpha: 0.1),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
               ),
@@ -439,8 +451,9 @@ class _DetoxDashboardScreenState extends State<DetoxDashboardScreen> with Single
       );
   }
 
-  Widget _buildMentalEnergyMeter(double energyLevel, double scrollProgress) {
+  Widget _buildMentalEnergyMeter(BuildContext context, double energyLevel, double scrollProgress, DetoxProvider detox, AppUsageRecord? usage) {
     return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           MentalEnergyGauge(energy: energyLevel),
           const SizedBox(height: 24),
@@ -451,36 +464,51 @@ class _DetoxDashboardScreenState extends State<DetoxDashboardScreen> with Single
               Expanded(
                 child: Text(
                   "Reels consumed ${(scrollProgress * 100).toInt()}% of your focus today",
-                  style: GoogleFonts.outfit(color: AppColors.textSecondary, fontSize: 15, fontWeight: FontWeight.w500),
+                  style: GoogleFonts.outfit(color: AppColors.textSecondary, fontSize: 13, fontWeight: FontWeight.w500),
                 ),
               ),
             ],
           ),
           const SizedBox(height: 24),
-          GestureDetector(
-            onTap: () => _navigateToRecommendedDetox(context, SmartDetoxEngine.getDetoxScreenRoute(SmartDetoxEngine.classifyState(
-              sessionMinutes: 0, // Placeholder as we don't have per-app session here
-              openFrequency: 0,
-              timeOfDay: DateTime.now(),
-              totalDailyMinutes: (energyLevel * 60).toInt(), // Approximation
-            ))),
-            child: Container(
-              width: double.infinity,
-              height: 56,
-              decoration: BoxDecoration(
-                color: AppColors.detoxPrimary,
-                borderRadius: BorderRadius.circular(16),
-              ),
-              child: Center(
-                child: Text(
-                  "Recover Energy",
-                  style: GoogleFonts.outfit(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16),
+          // Integrated Detox Now Button
+          _buildDetoxNowAction(context),
+          const SizedBox(height: 24),
+          Divider(color: Theme.of(context).dividerColor.withValues(alpha: 0.1)),
+          const SizedBox(height: 24),
+          _buildMentalStateInsightContent(detox, usage),
+        ],
+      );
+  }
+
+  Widget _buildDetoxNowAction(BuildContext context) {
+    return GestureDetector(
+      onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const GuidedDetoxScreen())),
+      child: Container(
+        padding: const EdgeInsets.all(16),
+        decoration: BoxDecoration(
+          color: AppColors.detoxPrimary.withValues(alpha: 0.1),
+          borderRadius: BorderRadius.circular(20),
+          border: Border.all(color: AppColors.detoxPrimary.withValues(alpha: 0.2)),
+        ),
+        child: Row(
+          children: [
+            const Icon(Icons.flash_on_rounded, color: AppColors.detoxPrimary, size: 24),
+            const SizedBox(width: 16),
+            Expanded(
+              child: Text(
+                "DETOX NOW: Guided Recalibration",
+                style: GoogleFonts.outfit(
+                  fontSize: 15,
+                  fontWeight: FontWeight.bold,
+                  color: AppColors.detoxPrimary,
                 ),
               ),
             ),
-          ),
-        ],
-      );
+            const Icon(Icons.arrow_forward_ios_rounded, size: 12, color: AppColors.detoxPrimary),
+          ],
+        ),
+      ),
+    );
   }
 
   void _navigateToRecommendedDetox(BuildContext context, String route) {
@@ -495,7 +523,7 @@ class _DetoxDashboardScreenState extends State<DetoxDashboardScreen> with Single
 
   Widget _buildResetToolsGrid(BuildContext context) {
     final tools = [
-      {'title': 'Harmonic Hearth', 'icon': Icons.spa_rounded, 'color': const Color(0xFF4CAF50), 'screen':  const HarmonicHearthScreen()},
+      {'title': 'Calming Vibrations', 'icon': Icons.spa_rounded, 'color': const Color(0xFF4CAF50), 'screen':  const HarmonicHearthScreen()},
       {'title': 'Breathing', 'icon': Icons.air_rounded, 'color': const Color(0xFF2196F3), 'screen':  const BreathingScreen()},
       {'title': 'Kaleidoscope', 'icon': Icons.auto_awesome_mosaic_rounded, 'color': const Color(0xFF9C27B0), 'screen':  const KaleidoscopeScreen()},
       {'title': 'Sound Mixer', 'icon': Icons.waves_rounded, 'color': const Color(0xFFFF5722), 'screen':  const SoundLibraryScreen()},
@@ -562,7 +590,7 @@ class _DetoxDashboardScreenState extends State<DetoxDashboardScreen> with Single
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
             decoration: BoxDecoration(
-              color: AppColors.detoxAccent.withOpacity(0.1),
+              color: AppColors.detoxAccent.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(20),
             ),
             child: Row(
@@ -599,7 +627,7 @@ class _DetoxDashboardScreenState extends State<DetoxDashboardScreen> with Single
             Container(
               padding: const EdgeInsets.all(32),
               decoration: BoxDecoration(
-                color: AppColors.detoxPrimary.withOpacity(0.05),
+                color: AppColors.detoxPrimary.withValues(alpha: 0.05),
                 shape: BoxShape.circle,
               ),
               child: const Icon(Icons.auto_awesome_rounded, size: 80, color: AppColors.detoxPrimary),
@@ -625,7 +653,7 @@ class _DetoxDashboardScreenState extends State<DetoxDashboardScreen> with Single
                   color: AppColors.detoxPrimary,
                   borderRadius: BorderRadius.circular(20),
                   boxShadow: [
-                    BoxShadow(color: AppColors.detoxPrimary.withOpacity(0.3), blurRadius: 20, offset: const Offset(0, 10)),
+                    BoxShadow(color: AppColors.detoxPrimary.withValues(alpha: 0.3), blurRadius: 20, offset: const Offset(0, 10)),
                   ],
                 ),
                 child: Center(
@@ -650,7 +678,7 @@ class _DetoxDashboardScreenState extends State<DetoxDashboardScreen> with Single
         style: GoogleFonts.outfit(
           fontSize: 22, 
           fontWeight: FontWeight.bold, 
-          color: AppColors.textMain.withOpacity(0.9), 
+          color: AppColors.textMain.withValues(alpha: 0.9), 
           letterSpacing: -0.5
         ),
       ),
@@ -665,7 +693,7 @@ class _DetoxDashboardScreenState extends State<DetoxDashboardScreen> with Single
           Container(
             padding: const EdgeInsets.all(10),
             decoration: BoxDecoration(
-              color: AppColors.detoxPrimary.withOpacity(0.1),
+              color: AppColors.detoxPrimary.withValues(alpha: 0.1),
               shape: BoxShape.circle,
             ),
             child: Icon(
@@ -692,7 +720,7 @@ class _DetoxDashboardScreenState extends State<DetoxDashboardScreen> with Single
           ),
           Switch.adaptive(
             value: enabled,
-            activeColor: AppColors.detoxAccent,
+            activeTrackColor: AppColors.detoxAccent,
             onChanged: (val) => detox.toggleNotifications(val),
           ),
         ],
@@ -712,7 +740,7 @@ class _DetoxDashboardScreenState extends State<DetoxDashboardScreen> with Single
               Container(
                 padding: const EdgeInsets.all(10),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF7C3AED).withOpacity(0.1),
+                  color: const Color(0xFF7C3AED).withValues(alpha: 0.1),
                   shape: BoxShape.circle,
                 ),
                 child: const Icon(Icons.self_improvement_rounded, color: Color(0xFF7C3AED), size: 20),
@@ -722,8 +750,24 @@ class _DetoxDashboardScreenState extends State<DetoxDashboardScreen> with Single
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Text("Meditation Reminder", style: GoogleFonts.outfit(fontWeight: FontWeight.bold, fontSize: 16, color: AppColors.textMain)),
-                    Text(hasReminder ? "Daily at $meditationTime" : "Not set", style: GoogleFonts.outfit(fontSize: 13, color: AppColors.textSecondary)),
+                    Text(
+                      "Meditation Reminder", 
+                      style: GoogleFonts.outfit(fontWeight: FontWeight.bold, fontSize: 16, color: AppColors.textMain)
+                    ),
+                    Text(
+                      hasReminder 
+                        ? "Daily at ${() {
+                            final parts = meditationTime.split(':');
+                            final hour = int.parse(parts[0]);
+                            final minute = int.parse(parts[1]);
+                            final time = TimeOfDay(hour: hour, minute: minute);
+                            final now = DateTime.now();
+                            final dt = DateTime(now.year, now.month, now.day, time.hour, time.minute);
+                            return DateFormat('hh:mm a').format(dt);
+                          }()}" 
+                        : "Not set", 
+                      style: GoogleFonts.outfit(fontSize: 13, color: AppColors.textSecondary)
+                    ),
                   ],
                 ),
               ),
@@ -748,7 +792,7 @@ class _DetoxDashboardScreenState extends State<DetoxDashboardScreen> with Single
                 },
                 child: Container(
                   padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-                  decoration: BoxDecoration(color: const Color(0xFF7C3AED).withOpacity(0.1), borderRadius: BorderRadius.circular(12)),
+                  decoration: BoxDecoration(color: const Color(0xFF7C3AED).withValues(alpha: 0.1), borderRadius: BorderRadius.circular(12)),
                   child: Text(hasReminder ? "Change" : "Set Time", style: GoogleFonts.outfit(color: const Color(0xFF7C3AED), fontWeight: FontWeight.bold, fontSize: 13)),
                 ),
               ),
@@ -761,9 +805,9 @@ class _DetoxDashboardScreenState extends State<DetoxDashboardScreen> with Single
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.end,
                 children: [
-                  Icon(Icons.cancel_outlined, color: Colors.red.withOpacity(0.6), size: 14),
+                  Icon(Icons.cancel_outlined, color: Colors.red.withValues(alpha: 0.6), size: 14),
                   const SizedBox(width: 4),
-                  Text("Remove Reminder", style: GoogleFonts.outfit(color: Colors.red.withOpacity(0.6), fontSize: 12)),
+                  Text("Remove Reminder", style: GoogleFonts.outfit(color: Colors.red.withValues(alpha: 0.6), fontSize: 12)),
                 ],
               ),
             ),
@@ -805,88 +849,34 @@ class _DetoxDashboardScreenState extends State<DetoxDashboardScreen> with Single
       );
   }
 
-  Widget _buildPermissionWarning(BuildContext context, DetoxProvider detox) {
-    return Container(
-      margin: const EdgeInsets.only(bottom: 24),
-      padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-        color: Colors.red.shade50,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: Colors.red.shade100),
-      ),
-      child: Column(
-        children: [
-          Row(
-            children: [
-              Icon(Icons.warning_amber_rounded, color: Colors.red.shade700, size: 28),
-              const SizedBox(width: 16),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      "Usage Access Missing",
-                      style: GoogleFonts.outfit(fontWeight: FontWeight.bold, fontSize: 16, color: Colors.red.shade900),
-                    ),
-                    Text(
-                      "We can't track your scroll time without permission.",
-                      style: GoogleFonts.outfit(fontSize: 13, color: Colors.red.shade800),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 16),
-          SizedBox(
-            width: double.infinity,
-            child: ElevatedButton(
-              onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const DetoxOnboardingScreen())),
-              style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.red.shade700,
-                foregroundColor: Colors.white,
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-              ),
-              child: const Text("Fix Permission"),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
   Widget _buildDigitalVitals(DetoxProvider detox, AppUsageRecord? usage) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    return Row(
       children: [
-        Row(
-          children: [
-            Expanded(
-              child: _buildVitalItem(
-                "Screen Time",
-                "${usage?.totalScreenTime ?? 0}m",
-                Icons.phonelink_setup_rounded,
-                Colors.indigo,
-              ),
-            ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: _buildVitalItem(
-                "App Opens",
-                "${usage?.totalOpens ?? 0}",
-                Icons.touch_app_rounded,
-                Colors.orange,
-              ),
-            ),
-          ],
+        Expanded(
+          child: _buildVitalItem(
+            "Screen",
+            "${usage?.totalScreenTime ?? 0}m",
+            Icons.phonelink_setup_rounded,
+            Colors.indigo,
+          ),
         ),
-        const SizedBox(height: 12),
-        _buildVitalItem(
-          "Inferred Sleep Window",
-          usage?.sleepWindow ?? "Analyzing...",
-          Icons.bedtime_rounded,
-          Colors.indigo,
-          isFullWidth: true,
+        const SizedBox(width: 12),
+        Expanded(
+          child: _buildVitalItem(
+            "Unlocks",
+            "${usage?.totalOpens ?? 0}",
+            Icons.lock_open_rounded,
+            Colors.orange,
+          ),
+        ),
+        const SizedBox(width: 12),
+        Expanded(
+          child: _buildVitalItem(
+            "Session",
+            "${(usage?.totalScrollTime ?? 0) ~/ 60}m",
+            Icons.hourglass_bottom_rounded,
+            Colors.teal,
+          ),
         ),
       ],
     );
@@ -897,7 +887,7 @@ class _DetoxDashboardScreenState extends State<DetoxDashboardScreen> with Single
       children: [
         Container(
           padding: const EdgeInsets.all(12),
-          decoration: BoxDecoration(color: color.withOpacity(0.1), shape: BoxShape.circle),
+          decoration: BoxDecoration(color: color.withValues(alpha: 0.1), shape: BoxShape.circle),
           child: Icon(icon, color: color, size: 24),
         ),
         const SizedBox(height: 12),
@@ -930,7 +920,7 @@ class _DetoxDashboardScreenState extends State<DetoxDashboardScreen> with Single
               children: [
                 Container(
                   padding: const EdgeInsets.all(10),
-                  decoration: BoxDecoration(color: AppColors.detoxPrimary.withOpacity(0.1), shape: BoxShape.circle),
+                  decoration: BoxDecoration(color: AppColors.detoxPrimary.withValues(alpha: 0.1), shape: BoxShape.circle),
                   child: Text(entry.key.substring(0, 1), style: const TextStyle(fontWeight: FontWeight.bold, color: AppColors.detoxPrimary)),
                 ),
                 const SizedBox(width: 16),
@@ -956,72 +946,6 @@ class _DetoxDashboardScreenState extends State<DetoxDashboardScreen> with Single
             ),
           );
         }).toList(),
-      ],
-    );
-  }
-
-  Widget _buildLiveAIInsights(DetoxProvider detox) {
-    final insight = detox.latestInsight;
-    final isAnalyzing = detox.isAnalyzing;
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        if (insight != null)
-          Align(
-            alignment: Alignment.centerRight,
-            child: TextButton.icon(
-              onPressed: isAnalyzing ? null : () => detox.runAIAnalysis(),
-              icon: isAnalyzing 
-                ? const SizedBox(width: 12, height: 12, child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.detoxPrimary))
-                : const Icon(Icons.refresh_rounded, size: 14),
-              label: Text(isAnalyzing ? "Analyzing..." : "Refresh", style: GoogleFonts.outfit(fontSize: 12, fontWeight: FontWeight.bold)),
-            ),
-          ),
-        const SizedBox(height: 16),
-        if (insight == null)
-          DetoxCard(
-            padding: const EdgeInsets.all(24),
-            child: Column(
-              children: [
-                const Icon(Icons.auto_awesome_rounded, color: AppColors.detoxPrimary, size: 40),
-                const SizedBox(height: 16),
-                Text(
-                  "Get Your Live Wellness Report",
-                  textAlign: TextAlign.center,
-                  style: GoogleFonts.outfit(fontSize: 18, fontWeight: FontWeight.bold, color: AppColors.textMain),
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  "Gemini will analyze your behavior patterns to predict stress and sleep quality.",
-                  textAlign: TextAlign.center,
-                  style: GoogleFonts.outfit(fontSize: 14, color: AppColors.textSecondary),
-                ),
-                const SizedBox(height: 24),
-                ElevatedButton(
-                  onPressed: isAnalyzing ? null : () => detox.runAIAnalysis(),
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: AppColors.detoxPrimary,
-                    foregroundColor: Colors.white,
-                    minimumSize: const Size(double.infinity, 50),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                  ),
-                  child: isAnalyzing 
-                    ? const CircularProgressIndicator(color: Colors.white)
-                    : const Text("Analyze Now"),
-                ),
-              ],
-            ),
-          )
-        else
-          Column(
-            children: [
-              _buildInsightSummaryCard(insight),
-              const SizedBox(height: 16),
-              if (insight['suggestions'] != null && (insight['suggestions'] as List).isNotEmpty)
-                _buildInsightSuggestion(insight['suggestions'][0]),
-            ],
-          ),
       ],
     );
   }

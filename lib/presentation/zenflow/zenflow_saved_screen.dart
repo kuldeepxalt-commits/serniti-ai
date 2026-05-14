@@ -65,8 +65,8 @@ class _ZenFlowSavedScreenState extends State<ZenFlowSavedScreen> {
                 children: [
                   Container(
                     padding: const EdgeInsets.all(32),
-                    decoration: BoxDecoration(color: Colors.white.withOpacity(0.05), shape: BoxShape.circle),
-                    child: Icon(Icons.bookmark_outline_rounded, size: 64, color: Colors.white.withOpacity(0.2)),
+                    decoration: BoxDecoration(color: Colors.white.withValues(alpha: 0.05), shape: BoxShape.circle),
+                    child: Icon(Icons.bookmark_outline_rounded, size: 64, color: Colors.white.withValues(alpha: 0.2)),
                   ),
                   const SizedBox(height: 24),
                   Text(

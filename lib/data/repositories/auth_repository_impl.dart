@@ -49,4 +49,9 @@ class AuthRepositoryImpl implements AuthRepository {
   Future<bool> verifyOTP(String otp) async {
     return await remoteDataSource.verifyOTP(otp);
   }
+
+  @override
+  Future<String?> getIdToken() async {
+    return await remoteDataSource.getIdToken();
+  }
 }

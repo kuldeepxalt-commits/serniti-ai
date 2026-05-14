@@ -78,9 +78,9 @@ class _MeditationGeneratorScreenState extends State<MeditationGeneratorScreen> {
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
             decoration: BoxDecoration(
-              color: isSelected ? AppColors.detoxPrimary : Colors.white.withOpacity(0.05),
+              color: isSelected ? AppColors.detoxPrimary : Colors.white.withValues(alpha: 0.05),
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: isSelected ? Colors.transparent : Colors.white.withOpacity(0.1)),
+              border: Border.all(color: isSelected ? Colors.transparent : Colors.white.withValues(alpha: 0.1)),
             ),
             child: Text(
               focus,
@@ -106,9 +106,9 @@ class _MeditationGeneratorScreenState extends State<MeditationGeneratorScreen> {
               margin: const EdgeInsets.only(right: 12),
               padding: const EdgeInsets.symmetric(vertical: 16),
               decoration: BoxDecoration(
-                color: isSelected ? AppColors.detoxPrimary : Colors.white.withOpacity(0.05),
+                color: isSelected ? AppColors.detoxPrimary : Colors.white.withValues(alpha: 0.05),
                 borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: isSelected ? Colors.transparent : Colors.white.withOpacity(0.1)),
+                border: Border.all(color: isSelected ? Colors.transparent : Colors.white.withValues(alpha: 0.1)),
               ),
               child: Center(
                 child: Text(
@@ -135,9 +135,9 @@ class _MeditationGeneratorScreenState extends State<MeditationGeneratorScreen> {
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           decoration: BoxDecoration(
-            color: Colors.white.withOpacity(0.05),
+            color: Colors.white.withValues(alpha: 0.05),
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: Colors.white.withOpacity(0.1)),
+            border: Border.all(color: Colors.white.withValues(alpha: 0.1)),
           ),
           child: DropdownButtonHideUnderline(
             child: DropdownButton<String>(
@@ -195,7 +195,7 @@ class _MeditationGeneratorScreenState extends State<MeditationGeneratorScreen> {
         Container(
           padding: const EdgeInsets.all(24),
           decoration: BoxDecoration(
-            color: Colors.white.withOpacity(0.05),
+            color: Colors.white.withValues(alpha: 0.05),
             borderRadius: BorderRadius.circular(24),
           ),
           child: Column(
@@ -225,7 +225,7 @@ class _MeditationGeneratorScreenState extends State<MeditationGeneratorScreen> {
                 style: GoogleFonts.outfit(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
               ),
               style: ElevatedButton.styleFrom(
-                backgroundColor: Colors.tealAccent.withOpacity(0.2),
+                backgroundColor: Colors.tealAccent.withValues(alpha: 0.2),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
                 side: const BorderSide(color: Colors.tealAccent, width: 2),
               ),

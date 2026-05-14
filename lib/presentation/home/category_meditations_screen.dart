@@ -70,8 +70,8 @@ class _CategoryMeditationsScreenState extends State<CategoryMeditationsScreen> w
                   children: [
                     Container(
                       padding: const EdgeInsets.all(32),
-                      decoration: BoxDecoration(color: AppColors.primary.withOpacity(0.05), shape: BoxShape.circle),
-                      child: Icon(Icons.spa_rounded, size: 64, color: AppColors.primary.withOpacity(0.2)),
+                      decoration: BoxDecoration(color: AppColors.primary.withValues(alpha: 0.05), shape: BoxShape.circle),
+                      child: Icon(Icons.spa_rounded, size: 64, color: AppColors.primary.withValues(alpha: 0.2)),
                     ),
                     const SizedBox(height: 24),
                     Text(
@@ -133,7 +133,7 @@ class _CategoryMeditationsScreenState extends State<CategoryMeditationsScreen> w
                     errorBuilder: (_, __, ___) => Container(
                       width: 72,
                       height: 72,
-                      color: AppColors.primary.withOpacity(0.1),
+                      color: AppColors.primary.withValues(alpha: 0.1),
                       child: const Icon(Icons.music_note_rounded, color: AppColors.primary),
                     ),
                   ),
@@ -172,7 +172,7 @@ class _CategoryMeditationsScreenState extends State<CategoryMeditationsScreen> w
             Container(
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                color: isVideo ? Colors.red.withOpacity(0.05) : AppColors.primary.withOpacity(0.05),
+                color: isVideo ? Colors.red.withValues(alpha: 0.05) : AppColors.primary.withValues(alpha: 0.05),
                 shape: BoxShape.circle,
               ),
               child: Icon(

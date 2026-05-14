@@ -21,6 +21,7 @@ import 'core/services/notification_service.dart';
 import 'core/services/ad_service.dart';
 import 'presentation/aicoach/ai_coach_provider.dart';
 import 'domain/repositories/ai_coach_repository.dart';
+import 'core/services/background_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -33,10 +34,15 @@ void main() async {
   } catch (e) {
     debugPrint('Firebase initialization error: $e');
   }
+  await dotenv.load(fileName: '.env');
+  debugPrint('DotEnv loaded. BACKEND_BASE_URL: ${dotenv.env['BACKEND_BASE_URL']}');
   await di.init();
   await NotificationService().init();
   await AdService.init();
-  await dotenv.load(fileName: '.env');
+  
+  final bgService = BackgroundMonitorService();
+  await bgService.init();
+  await bgService.registerPeriodicTask();
   
   runApp(const SerenityApp());
 }
@@ -62,9 +68,9 @@ class SerenityApp extends StatelessWidget {
           update: (_, auth, detox) => detox!..update(auth.currentUser?.userId ?? ""),
         ),
         ChangeNotifierProvider(create: (_) => SubscriptionProvider()),
-        ChangeNotifierProxyProvider<AuthProvider, AICoachProvider>(
+        ChangeNotifierProxyProvider2<AuthProvider, DetoxProvider, AICoachProvider>(
           create: (_) => AICoachProvider(repository: di.sl<AICoachRepository>()),
-          update: (_, auth, coach) => coach!..updateUserId(auth.currentUser?.userId),
+          update: (_, auth, detox, coach) => coach!..updateDependencies(auth, detox),
         ),
       ],
       child: Consumer<ThemeProvider>(

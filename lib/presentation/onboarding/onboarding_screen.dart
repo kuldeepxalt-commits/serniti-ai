@@ -153,7 +153,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       height: 8,
       width: isActive ? 24 : 8,
       decoration: BoxDecoration(
-        color: isActive ? AppColors.primary : AppColors.primary.withOpacity(0.2),
+        color: isActive ? AppColors.primary : AppColors.primary.withValues(alpha: 0.2),
         borderRadius: BorderRadius.circular(4),
       ),
     );
@@ -174,7 +174,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           borderRadius: BorderRadius.circular(30),
           boxShadow: [
             BoxShadow(
-              color: AppColors.primary.withOpacity(0.3),
+              color: AppColors.primary.withValues(alpha: 0.3),
               blurRadius: 15,
               offset: const Offset(0, 8),
             ),
@@ -229,7 +229,7 @@ class OnboardingContent extends StatelessWidget {
               borderRadius: BorderRadius.circular(32),
               boxShadow: [
                 BoxShadow(
-                  color: Colors.black.withOpacity(0.05),
+                  color: Colors.black.withValues(alpha: 0.05),
                   blurRadius: 20,
                   offset: const Offset(0, 10),
                 ),
@@ -243,7 +243,7 @@ class OnboardingContent extends StatelessWidget {
                 errorBuilder: (context, error, stackTrace) => Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(Icons.image_not_supported_outlined, size: 64, color: AppColors.primary.withOpacity(0.2)),
+                    Icon(Icons.image_not_supported_outlined, size: 64, color: AppColors.primary.withValues(alpha: 0.2)),
                     const SizedBox(height: 16),
                     Text("Asset failed to load", style: GoogleFonts.outfit(color: AppColors.textSecondary)),
                   ],
@@ -257,7 +257,7 @@ class OnboardingContent extends StatelessWidget {
             style: GoogleFonts.outfit(
               fontSize: 32,
               fontWeight: FontWeight.bold,
-              color: isDarkMode ? Colors.white : AppColors.textMain,
+              color: Theme.of(context).textTheme.headlineLarge?.color,
               letterSpacing: -1,
             ),
             textAlign: TextAlign.center,
@@ -267,7 +267,7 @@ class OnboardingContent extends StatelessWidget {
             description,
             style: GoogleFonts.outfit(
               fontSize: 17,
-              color: isDarkMode ? Colors.white70 : AppColors.textSecondary,
+              color: Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.7),
               height: 1.6,
               fontWeight: FontWeight.w400,
             ),

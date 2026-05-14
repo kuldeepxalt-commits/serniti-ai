@@ -36,7 +36,7 @@ class _MoodTrackerWidgetState extends State<MoodTrackerWidget> {
               margin: const EdgeInsets.only(right: 12, bottom: 8),
               padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
               decoration: BoxDecoration(
-                color: isSelected ? Color(int.parse(m['color']!)).withOpacity(0.15) : Theme.of(context).cardColor,
+                color: isSelected ? Color(int.parse(m['color']!)).withValues(alpha: 0.15) : Theme.of(context).cardColor,
                 borderRadius: BorderRadius.circular(24),
                 boxShadow: isSelected || Theme.of(context).brightness == Brightness.dark ? [] : AppColors.premiumShadow,
                 border: Border.all(
@@ -56,7 +56,7 @@ class _MoodTrackerWidgetState extends State<MoodTrackerWidget> {
                     style: GoogleFonts.outfit(
                       fontSize: 12,
                       fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
-                      color: isSelected ? Color(int.parse(m['color']!)) : Theme.of(context).textTheme.bodyMedium?.color?.withOpacity(0.7),
+                      color: isSelected ? Color(int.parse(m['color']!)) : Theme.of(context).textTheme.bodyMedium?.color?.withValues(alpha: 0.7),
                     ),
                   ),
                 ],

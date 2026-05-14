@@ -17,7 +17,7 @@ class ScrollReflectionScreen extends StatelessWidget {
         final totalOpens = usage?.totalOpens ?? 0;
         
         return Scaffold(
-          backgroundColor: AppColors.background,
+          backgroundColor: Theme.of(context).scaffoldBackgroundColor,
           body: SafeArea(
             child: Padding(
               padding: const EdgeInsets.all(32.0),
@@ -26,7 +26,7 @@ class ScrollReflectionScreen extends StatelessWidget {
                 children: [
                   Text(
                     "Mindful Reflection",
-                    style: GoogleFonts.outfit(fontSize: 32, fontWeight: FontWeight.bold, color: AppColors.textMain),
+                    style: GoogleFonts.outfit(fontSize: 32, fontWeight: FontWeight.bold, color: Theme.of(context).textTheme.headlineLarge?.color),
                   ),
                   const SizedBox(height: 12),
                   Text(
@@ -45,7 +45,7 @@ class ScrollReflectionScreen extends StatelessWidget {
                   ),
                   const SizedBox(height: 32),
                   DetoxCard(
-                    gradientColors: [const Color(0xFFFBF4E9), const Color(0xFFFBF4E9)],
+                    gradientColors: [Theme.of(context).primaryColor.withValues(alpha: 0.05), Theme.of(context).primaryColor.withValues(alpha: 0.02)],
                     child: Row(
                       children: [
                         const Icon(Icons.insights_rounded, color: Color(0xFFF39C12), size: 32),
@@ -79,7 +79,7 @@ class ScrollReflectionScreen extends StatelessWidget {
                         backgroundColor: AppColors.detoxPrimary,
                         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
                       ),
-                      child: const Text("Return home", style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
+                      child: Text("Return home", style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
                     ),
                   ),
                   const SizedBox(height: 24),
